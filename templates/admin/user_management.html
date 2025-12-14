@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="{% if session.get('language') == 'nl' %}nl{% else %}en{% endif %}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if session.get('language') == 'nl' %}Gebruikersbeheer{% else %}User Management{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 16px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2d7a3d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #205a2d;
+            transform: translateX(-4px);
+        }
+
+        .alerts {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ECFBE3;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        select:hover {
+            border-color: #2d7a3d;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #2d7a3d;
+            box-shadow: 0 0 0 3px rgba(45, 122, 61, 0.1);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-user {
+            background: #e7f3ff;
+            color: #004085;
+        }
+
+        .role-printer {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .role-maintainer {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2d7a3d;
+            box-shadow: 0 2px 8px rgba(20, 20, 20, 0.06);
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d7a3d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            select {
+                font-size: 13px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="admin-container">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+            ← {% if session.get('language') == 'nl' %}Terug naar dashboard{% else %}Back to Dashboard{% endif %}
+        </a>
+
+        <div class="page-header">
+            <h1>👥 {% if session.get('language') == 'nl' %}Gebruikersbeheer{% else %}User Management{% endif %}</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+            {% for category, message in messages %}
+            <div class="alert {% if category == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% if users %}
+        <div class="stats">
+            <div class="stat-card">
+                <h3>{% if session.get('language') == 'nl' %}Totaal gebruikers{% else %}Total Users{% endif %}</h3>
+                <div class="number">{{ users|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>{% if session.get('language') == 'nl' %}Beheerders{% else %}Maintainers{% endif %}</h3>
+                <div class="number">{{ users|selectattr('role', 'equalto', 'maintainer')|list|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>{% if session.get('language') == 'nl' %}Printers{% else %}Printers{% endif %}</h3>
+                <div class="number">{{ users|selectattr('role', 'equalto', 'printer')|list|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>{% if session.get('language') == 'nl' %}Normale gebruikers{% else %}Regular Users{% endif %}</h3>
+                <div class="number">{{ users|selectattr('role', 'equalto', 'user')|list|length }}</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">{% if session.get('language') == 'nl' %}Alle gebruikers{% else %}All Users{% endif
+                %}</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% if session.get('language') == 'nl' %}Gebruikersnaam{% else %}Username{% endif %}</th>
+                            <th>{% if session.get('language') == 'nl' %}E-mail{% else %}Email{% endif %}</th>
+                            <th>{% if session.get('language') == 'nl' %}Huidige rol{% else %}Current Role{% endif %}
+                            </th>
+                            <th>{% if session.get('language') == 'nl' %}Rol wijzigen{% else %}Change Role{% endif %}
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                            </td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                <span class="role-badge role-{{ user.role }}">
+                                    {{ user.role }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST" style="display: inline;" id="role-form-{{ user.id }}">
+                                    <select name="role" onchange="this.form.submit()" required>
+                                        <option value="">{% if session.get('language') == 'nl' %}Selecteer rol{% else
+                                            %}Select role{% endif %}</option>
+                                        <option value="user">{% if session.get('language') == 'nl' %}Normale gebruiker{%
+                                            else %}User{% endif %}</option>
+                                        <option value="printer">{% if session.get('language') == 'nl' %}Printer{% else
+                                            %}Printer{% endif %}</option>
+                                        <option value="maintainer">{% if session.get('language') == 'nl' %}Beheerder{%
+                                            else %}Maintainer{% endif %}</option>
+                                    </select>
+                                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                                </form>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <div class="empty-state-text">
+                {% if session.get('language') == 'nl' %}Geen gebruikers gevonden{% else %}No users found{% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

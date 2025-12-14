@@ -1,0 +1,183 @@
+<style>
+  .main-content {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .sidebar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 28px;
+    border-radius: 16px;
+    width: 280px;
+    box-shadow: 0 8px 32px rgba(45, 122, 61, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(45, 122, 61, 0.1);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    flex-shrink: 0;
+  }
+
+  .sidebar h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2d7a3d;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(45, 122, 61, 0.2);
+  }
+
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #444;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(180deg, #2d7a3d, #1e5a2d);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar a:hover {
+    background: linear-gradient(135deg, rgba(45, 122, 61, 0.1) 0%, rgba(45, 122, 61, 0.05) 100%);
+    color: #2d7a3d;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(45, 122, 61, 0.15);
+  }
+
+  .sidebar a:hover::before {
+    transform: scaleY(1);
+  }
+
+  .info-text {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(45, 122, 61, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(45, 122, 61, 0.1);
+  }
+
+  .info-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #2d7a3d;
+  }
+
+  .info-text p {
+    margin-bottom: 18px;
+    line-height: 1.7;
+    color: #555;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .info-text em {
+    color: #2d7a3d;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .main-content {
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .sidebar {
+      width: 100%;
+      position: static;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 16px;
+    }
+
+    .sidebar a {
+      white-space: nowrap;
+      margin-bottom: 0;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    .info-text {
+      padding: 20px;
+    }
+
+    .info-title {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<div class="main-content">
+  <div class="sidebar">
+    <a href="{{ url_for('contact') }}">
+      {% if session.get('language') == 'en' %}Contact{% else %}Contact{% endif %}
+    </a>
+
+    <a href="{{ url_for('verkoop') }}">
+      {% if session.get('language') == 'en' %}
+      Sales &amp; Warranty
+      {% else %}
+      Verkoop &amp; Garantie
+      {% endif %}
+    </a>
+
+    <a href="{{ url_for('materiaal') }}">
+      {% if session.get('language') == 'en' %}
+      Materials
+      {% else %}
+      Materialen
+      {% endif %}
+    </a>
+
+    <a href="{{ url_for('links') }}">
+      {% if session.get('language') == 'en' %}
+      Links
+      {% else %}
+      Links
+      {% endif %}
+    </a>
+
+    {% if session.get('username') %}
+    <a href="{{ url_for('account_orders') }}">
+      {% if session.get('language') == 'en' %}
+      My Orders
+      {% else %}
+      Mijn bestellingen
+      {% endif %}
+    </a>
+    {% else %}
+    <a href="{{ url_for('login') }}">
+      {% if session.get('language') == 'en' %}
+      Log in to view orders
+      {% else %}
+      Inloggen om bestellingen te bekijken
+      {% endif %}
+    </a>
+    {% endif %}
+  </div>

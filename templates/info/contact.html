@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="{% if session.get('language') == 'nl' %}nl{% else %}en{% endif %}">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="index, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    {% if session.get('language') == 'nl' %}
+    EARS Design | Contact
+    {% else %}
+    EARS Design | Contact
+    {% endif %}
+  </title>
+  <link rel="shortcut icon" href="../images/ears.ico" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+      min-height: 100vh;
+      line-height: 1.7;
+      color: #1a1a1a;
+    }
+
+    main.content {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .info-content {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(45, 122, 61, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(45, 122, 61, 0.1);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2d7a3d;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #2d7a3d, #1e5a2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (max-width: 768px) {
+      main.content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .info-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include 'header.html' %}
+
+  <main class="content">
+    {% include 'info/sidebar.html' %}
+
+    <div class="info-content">
+      <h1>{% if session.get('language') == 'nl' %}Contact{% else %}Contact{% endif %}</h1>
+
+      <div style="margin-bottom: 32px;">
+        {% if session.get('language') == 'nl' %}
+        <p style="margin-bottom: 20px;">Voor vragen, opmerkingen of bestellingen kunt u contact met ons opnemen via
+          onderstaande gegevens:</p>
+        {% else %}
+        <p style="margin-bottom: 20px;">For questions, comments, or orders, you can contact us using the information
+          below:</p>
+        {% endif %}
+      </div>
+
+      <div style="display: grid; gap: 24px;">
+        <div
+          style="padding: 24px; background: linear-gradient(135deg, rgba(45, 122, 61, 0.05) 0%, rgba(45, 122, 61, 0.02) 100%); border-radius: 12px; border-left: 4px solid #2d7a3d;">
+          <h3
+            style="color: #2d7a3d; font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 24px;">✉️</span>
+            {% if session.get('language') == 'nl' %}E-mail{% else %}Email{% endif %}
+          </h3>
+          <p style="font-size: 16px; color: #444;">
+            <a href="mailto:earsdesign1@gmail.com"
+              style="color: #2d7a3d; text-decoration: none; font-weight: 600;">earsdesign1@gmail.com</a>
+          </p>
+        </div>
+
+        <div
+          style="padding: 24px; background: linear-gradient(135deg, rgba(45, 122, 61, 0.05) 0%, rgba(45, 122, 61, 0.02) 100%); border-radius: 12px; border-left: 4px solid #2d7a3d;">
+          <h3
+            style="color: #2d7a3d; font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 24px;">🕒</span>
+            {% if session.get('language') == 'nl' %}Reactietijd{% else %}Response Time{% endif %}
+          </h3>
+          <p style="font-size: 16px; color: #444;">
+            {% if session.get('language') == 'nl' %}
+            Wij streven ernaar om binnen 24-48 uur te reageren op uw bericht.
+            {% else %}
+            We aim to respond to your message within 24-48 hours.
+            {% endif %}
+          </p>
+        </div>
+
+        <div
+          style="padding: 24px; background: linear-gradient(135deg, rgba(45, 122, 61, 0.05) 0%, rgba(45, 122, 61, 0.02) 100%); border-radius: 12px; border-left: 4px solid #2d7a3d;">
+          <h3
+            style="color: #2d7a3d; font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 24px;">ℹ️</span>
+            {% if session.get('language') == 'nl' %}Extra Informatie{% else %}Additional Information{% endif %}
+          </h3>
+          <p style="font-size: 16px; color: #444;">
+            {% if session.get('language') == 'nl' %}
+            Voor vragen over specifieke producten, kunt u het beste het productnummer vermelden in uw e-mail.
+            {% else %}
+            For questions about specific products, please mention the product number in your email.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>

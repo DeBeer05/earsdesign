@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="robots" content="index, follow" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>EARS Design | Verkoop & Garantie</title>
+	<link rel="shortcut icon" href="../images/ears.ico" />
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+			background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+			min-height: 100vh;
+			line-height: 1.7;
+			color: #1a1a1a;
+		}
+
+		main.content {
+			display: flex;
+			justify-content: center;
+			gap: 32px;
+			padding: 40px 20px;
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		.info-content {
+			flex: 1;
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			padding: 40px;
+			border-radius: 16px;
+			box-shadow: 0 8px 32px rgba(45, 122, 61, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+			border: 1px solid rgba(45, 122, 61, 0.1);
+		}
+
+		h1 {
+			font-size: 32px;
+			font-weight: 700;
+			color: #2d7a3d;
+			margin-bottom: 28px;
+			text-align: center;
+			background: linear-gradient(135deg, #2d7a3d, #1e5a2d);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		h2,
+		strong {
+			color: #2d7a3d;
+			font-size: 20px;
+			margin-top: 28px;
+			margin-bottom: 16px;
+		}
+
+		p {
+			margin-bottom: 16px;
+			font-size: 15px;
+			line-height: 1.8;
+			color: #444;
+		}
+
+		ol,
+		ul {
+			margin: 16px 0;
+			padding-left: 24px;
+		}
+
+		li {
+			margin-bottom: 8px;
+			color: #444;
+		}
+
+		@media (max-width: 768px) {
+			main.content {
+				flex-direction: column;
+				gap: 20px;
+				padding: 20px;
+			}
+
+			.info-content {
+				padding: 24px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	{% include 'header.html' %}
+
+	<main class="content">
+
+		{% include 'info/sidebar.html' %}
+
+
+		<section class="info-content">
+			<div id="txt_nl" lang="nl">
+				<h1>Verkoop &amp; Garantie</h1>
+				<article>
+					{% if session.get('language') == 'nl' %}
+					<div id="txt_nl" style="display:inline" dir="ltr" lang="nl">
+						<p class="style7">Zoals op de info pagina al wordt beschreven is <em>EARS Design</em> (voorlopig
+							nog) een site die door particulieren wordt gedreven. Ondanks dat wij geen statuten hebben
+							waarin we onze bedrijfsvoering hebben neergelegd, hanteren we wel wat regels voor de verkoop
+							van de door ons aangeboden objecten en willen we onze (potenti&euml;le) kopers een paar
+							garanties bieden.</p>
+						<p class="style7"><strong>Kopen met de winkelwagen </strong></p>
+						<p class="style7">Objecten op onze site kunt u kopen met behulp van de winkelwagen. De
+							winkelwagen wordt gevuld door op de knop 'In winkelwagen' te drukken op de pagina van een
+							object. Nadat u op de knop heeft gedrukt opent de bestelpagina. Op deze pagina ziet u een
+							overzicht van het (de) door u bestelde object(en) en mogelijkheden voor verzending. Alleen
+							mogelijkheden die bij uw bestelling mogelijk zijn, worden getoond. U dient er zelf zorg voor
+							te dragen een verzendoptie te kiezen die voor uw locatie van toepassing is.</p>
+						<p class="style7">Vanuit de winkelwagen kunt u verder winkelen op onze website door op de link
+							onderaan de pagina te klikken. </p>
+						<p class="style7">Als u de optie voor verzending heeft gekozen, kunt u op de knop 'Afrekenen'
+							drukken. Deze knop brengt u naar de afrekenpagina. Op deze pagina kunt u uw contactgegevens
+							invullen, de door u gewenste wijze van betaling (Paypal voor credit card betalingen of
+							Paypal betalingen, overschrijvingsbetaling bij betalingen per bank), het eventuele adres
+							waar de bestelling naar toe verzonden moet worden en enige opmerkingen of commentaar dat u
+							wenst in te vullen bij uw bestelling.</p>
+						<p class="style7">Als u alle gegevens hebt ingevuld, kunt u 'Voltooien' drukken, waarmee de
+							bestelling wordt voltooid. Door op de knop 'Voltooien' te drukken heeft u derhalve een
+							koopovereenkomst met EARS Design afgesloten. Deze koopovereenkomst is niet vrijblijvend.</p>
+						<p class="style7">LET OP: De gegevens die u invult op de afrekenpagina van de winkelwagen worden
+							niet opgeslagen op de webserver van EARS Design. Het is daarom <strong>niet</strong>
+							mogelijk voor derden om uw gegevens te achterhalen op onze webserver.</p>
+						<p class="style7">Om uw aankoop af te ronden wordt u een bevestigingspagina getoond. Met het
+							tonen van de bevestigingspagina is de bestelling afgerond en de winkelwagen leeggemaakt. U
+							ontvangt kort hierop van ons een bevestiging per e-mail van de door u gedane aankoop. </p>
+						<p class="style7"><strong>Betaling met Paypal </strong></p>
+						<p class="style7">EARS Design maakt uitsluitend gebruik van Paypal voor credit card betalingen.
+							De garantie die Paypal biedt wat betreft de bescherming van gevoelige gegevens over uw
+							credit card en de hoogte van de betaling is voor EARS Design niet te evenaren. Het is daarom
+							voor EARS Design niet nodig een eigen credit card betalingssysteem in te richten.</p>
+						<p class="style7">LET OP: betaling met credit card via Paypal verplicht u op geen enkele wijze
+							om lid te worden van Paypal. Indien u wenst een betaling te doen met uw credit card dan
+							vraagt Paypal tijdens een betaling om lid te worden van Paypal. U bent echter niet verplicht
+							om lid te worden om een credit card betaling bij Paypal te kunnen voltooien.</p>
+						<p class="style7">Betalen met uw credit card via Paypal is geheel kostenloos. </p>
+						<p class="style7">Als u wel lid bent van Paypal dan kunt u vanzelfsprekend ook een betaling
+							verrichten vanaf uw Paypal rekening. Ook dit brengt geen kosten met zich mee.</p>
+						<p class="style7">Op dit ogenblik heeft EARS Design ervoor gekozen om - indien u kiest voor een
+							Paypal betaling - u een apart betalingsverzoek toe sturen naar het door u ingevulde e-mail
+							adres voor een Paypal betaling. In de e-mail die u ontvangt voor een betalingsverzoek vindt
+							u een link waarmee u uw Paypal betaling kunt voldoen. Ook credit card betalingen zonder lid
+							te zijn van Paypal zijn mogelijk met behulp van dit betalingsverzoek. De methode van een
+							betalingsverzoek zorgt er wederom voor dat u geen gevoelige credit card gegevens hoeft in te
+							vullen op een on beveiligde wijze.</p>
+						<p class="style7"><strong>Betaling met overschrijving </strong></p>
+						<p class="style7">Indien u kiest voor betaling met overschrijving ontvangt u in de e-mail die uw
+							aankoop bevestigt gegevens omtrent ons bankrekeningnummer, naam en plaats waarnaartoe u het
+							totaalbedrag van de bestelling kunt overmaken. Dit bedrag wordt eveneens in de e-mail
+							vermeld. U dient spoedig het bedrag aan EARS Design over te maken. Indien u een
+							internationale betaling moet doen, wordt in de e-mail ook de IBAN en BIC code vermeld van
+							het bankrekeningnummer van EARS Design.</p>
+						<p class="style7"><strong>Afronding van de bestelling </strong></p>
+						<p class="style7">Nadat EARS Design volledige betaling heeft ontvangen wordt zo spoedig mogelijk
+							overgegaan tot afronding en verzending van de bestelling. Normaal gesproken is dit binnen
+							1-2 werkdagen na ontvangst van de betaling. Gedurende feestdagen en in de zomer
+							vakantieperiode kan deze periode langer zijn. EARS Design neemt dan zo snel mogelijk contact
+							met u op om dit aan u te melden. </p>
+						<p class="style7">EARS Design verzendt geen bestellingen die niet volledig betaald zijn. </p>
+						<p class="style7">Aflevertijd van uw bestelling hangt in sterke mate af van de verzendmethode
+							die u heeft gekozen tijdens de bestelling en de afstand die de bestelling moet afleggen.
+							Bestellingen die verzonden worden binnen Nederland duren meestal niet langer dan 2 dagen.
+							Bestellingen die verzonden moeten worden buiten Nederland kunnen 2 dagen tot 4 weken duren.
+						</p>
+						<p class="style7"><strong>Communicatie tussen koper en <em>EARS Design</em> </strong></p>
+						<p class="style7"><em>EARS Design</em> biedt haar objecten aan op het internet. Dit heeft als
+							effect dat persoonlijke communicatie tussen een koper en <em>EARS Design</em> niet vaak zal
+							voorkomen. <em>EARS Design</em> prefereert daarom communicatie via de e-mail. Communiceren
+							per fax is ook mogelijk. Mochten bovenstaande communicatiemethodes niet mogelijk zijn, dan
+							is briefpost natuurlijk ook mogelijk. </p>
+						<p class="style7">Communicatie via de telefoon is natuurlijk ook zeer zeker mogelijk, in dit
+							geval dienen afspraken over de telefoon wel nog schriftelijk bevestigd te worden. </p>
+						<p class="style7">In bijna alle gevallen sturen we aan op schriftelijke communicate om
+							misverstanden te voorkomen. Als per telefoon een afspraak gemaakt wordt, willen we dat toch
+							bevestigd hebben per e-mail, fax of brief. In dat geval is het niet mogelijk dat hetzij
+							<em>EARS Design</em> of de koper iets anders begrepen heeft. </p>
+						<p class="style7"><strong>Verkoop en verzending </strong></p>
+						<p>Onze objecten worden verkocht volgens de omschrijving (met foto) op onze website, de prijs
+							van de objecten is zoals die vermeld op onze website. Elk object dat wij verkopen heeft een
+							naam, waarmee het object ge&iuml;dentificeerd kan worden. </p>
+						<p>Voor alle objecten geldt dat eerst de volledige betaling van het object (d.w.z. prijs van het
+							object inclusief eventuele verzendkosten) ontvangen dient te zijn, voordat tot overdracht
+							cq. verzending van het object wordt overgegaan.<br>
+							Betaling kan ontvangen worden op:
+						</p>
+						<ol>
+							<li>De bankrekening van <em>EARS Design</em>. </li>
+							<li>De Paypal rekening van <em>EARS Design</em>. </li>
+						</ol>
+						<p>Verzending van een object is niet verplicht. De koper kan schriftelijk (dus per e-mail, fax
+							of post) de mogelijk tot verzending afwijzen. Indien er geen sprake is van verzending is de
+							koper geen verzendkosten verschuldigd. De koper dient zelf aan te geven hoe het gekochte
+							object dan in zijn/haar bezit dient te komen. <em>EARS Design</em> levert het object in
+							principe niet af bij de koper. </p>
+						<p><em>EARS Design</em> bevestigt per e-mail de ontvangst van de betaling en de datum van het
+							versturen van het object (indien noodzakelijk). De datum van verzending is dan ook bepalend
+							voor de mogelijkheid van het retourneren van een object of een mogelijk beroep op garantie.
+						</p>
+						<p>Als er geen sprake is van verzending, dan bevestigt <em>EARS Design</em> de datum wanneer het
+							object is geleverd (al naar gelang de afspraak tussen <em>EARS Design</em> en koper over
+							levering) per e-mail. </p>
+						<p><strong>Retourneren</strong></p>
+						<p>Mocht het object de koper niet bevallen, dan kan de koper binnen 7 kalenderdagen na datum van
+							verzending of levering (zoals schriftelijk bevestigd door <em>EARS Design</em>) dit kenbaar
+							maken aan <em>EARS Design</em> onder opgaaf van redenen (wat er veranderd is in de optiek
+							van de koper ten opzichte van het eerdere besluit het object w&eacute;l te kopen). Indien
+							<em>EARS Design</em> akkoord gaat met de melding van de koper, kan de koper het object
+							terugsturen naar <em>EARS Design</em>. Na ontvangst van het object stort <em>EARS
+								Design</em> het aankoopbedrag minus de eventuele originele verzendkosten terug op een
+							door de koper aan te geven (post)bankrekening.</p>
+						<p><strong>Waardering</strong></p>
+						<p>Het is voor <em>EARS Design</em> van groot belang te weten wat de koper vindt van de
+							dienstverlening van <em>EARS Design</em> en de kwaliteit van het gekochte object. Hiervoor
+							vraagt <em>EARS Design</em> nadat de koop is afgesloten (na verzending of levering), altijd
+							aan de koper of hij/zij een waardering wil afgeven over de koop en het object. De koper is
+							hierbij vrij of, hoeveel en wat voor waardering hij/zij wil afgeven. <em>EARS Design</em>
+							vraagt in haar veroek om een waardering ook of de koper bezwaar heeft als de waardering
+							wordt geplaatst bij het object op de 'Verkocht' sectie van de website.</p>
+						<p>De koper mag dit verzoek om een waardering afwijzen. <em>EARS Design</em> zou het ten zeerste
+							waarderen als de koper dit te kennen zou geven aan <em>EARS Design</em>. </p>
+					</div>
+				</article>
+			</div>
+			{% else %}
+			<div id="txt_nl" style="display:inline" dir="ltr" lang="nl">
+				<p class="style7">As already described on the info page, <em>EARS Design</em> (for now) is a site driven
+					by private individuals. Although we do not have statutes outlining our business operations, we do
+					have some rules for the sale of the items we offer and want to provide our (potential) buyers with a
+					few guarantees.</p>
+				<p class="style7"><strong>Buying with the shopping cart</strong></p>
+				<p class="style7">Items on our site can be purchased using the shopping cart. The cart is filled by
+					clicking the 'Add to Cart' button on the item page. After clicking the button, the order page opens.
+					On this page, you will see an overview of the item(s) you have ordered and available shipping
+					options. Only shipping options that are applicable to your order will be shown. You are responsible
+					for selecting the appropriate shipping option for your location.</p>
+				<p class="style7">From the shopping cart, you can continue shopping on our website by clicking the link
+					at the bottom of the page.</p>
+				<p class="style7">Once you have selected the shipping option, you can click the 'Checkout' button. This
+					button will take you to the checkout page. On this page, you can enter your contact details, the
+					payment method you prefer (Paypal for credit card payments or Paypal payments, bank transfer payment
+					for bank payments), the shipping address (if applicable), and any remarks or comments you wish to
+					include with your order.</p>
+				<p class="style7">Once you have filled in all the details, you can click 'Complete', thereby completing
+					the order. By clicking the 'Complete' button, you are entering into a purchase agreement with EARS
+					Design. This purchase agreement is binding.</p>
+				<p class="style7">NOTE: The information you enter on the checkout page of the shopping cart is not
+					stored on EARS Design's web server. Therefore, it is <strong>not</strong> possible for third parties
+					to retrieve your information from our web server.</p>
+				<p class="style7">To complete your purchase, a confirmation page will be displayed. Once the
+					confirmation page is shown, the order is complete, and the shopping cart will be emptied. Shortly
+					afterward, you will receive an email confirmation of your purchase.</p>
+				<p class="style7"><strong>Payment with Paypal</strong></p>
+				<p class="style7">EARS Design exclusively uses Paypal for credit card payments. The guarantee that
+					Paypal provides regarding the protection of sensitive credit card data and payment amounts is
+					unmatched by EARS Design. Therefore, it is not necessary for EARS Design to set up its own credit
+					card payment system.</p>
+				<p class="style7">NOTE: Paying with a credit card via Paypal does not require you to become a member of
+					Paypal. If you wish to make a payment with your credit card, Paypal will ask you to become a member
+					during the payment process. However, you are not required to be a member to complete a credit card
+					payment through Paypal.</p>
+				<p class="style7">Paying with your credit card via Paypal is completely free of charge.</p>
+				<p class="style7">If you are a Paypal member, you can naturally make a payment from your Paypal account.
+					This is also free of charge.</p>
+				<p class="style7">Currently, EARS Design has chosen to send a separate payment request to the email
+					address you provide for a Paypal payment. In the email you receive for a payment request, you will
+					find a link to complete your Paypal payment. Credit card payments without being a Paypal member are
+					also possible using this payment request. This payment request method ensures that you do not need
+					to enter sensitive credit card details in an insecure manner.</p>
+				<p class="style7"><strong>Payment by bank transfer</strong></p>
+				<p class="style7">If you choose payment by bank transfer, you will receive an email confirming your
+					purchase, along with details about our bank account number, name, and location to which you can
+					transfer the total amount of your order. This amount will also be specified in the email. You are
+					required to transfer the amount to EARS Design promptly. If you need to make an international
+					payment, the email will also include the IBAN and BIC code of EARS Design's bank account.</p>
+				<p class="style7"><strong>Completion of the order</strong></p>
+				<p class="style7">Once EARS Design has received full payment, the order will be completed and shipped as
+					soon as possible. Normally, this will be within 1-2 business days after payment is received. During
+					holidays and the summer vacation period, this period may be longer. EARS Design will contact you as
+					soon as possible to inform you of this.</p>
+				<p class="style7">EARS Design does not ship orders that have not been fully paid for.</p>
+				<p class="style7">The delivery time of your order depends heavily on the shipping method you selected
+					during the order and the distance the order must travel. Orders shipped within the Netherlands
+					usually take no longer than 2 days. Orders that need to be shipped outside the Netherlands can take
+					2 days to 4 weeks.</p>
+				<p class="style7"><strong>Communication between buyer and <em>EARS Design</em></strong></p>
+				<p class="style7"><em>EARS Design</em> offers its items online. This means that personal communication
+					between a buyer and <em>EARS Design</em> is not frequent. Therefore, <em>EARS Design</em> prefers
+					communication via email. Communication by fax is also possible. If the above communication methods
+					are not possible, regular mail is, of course, also an option.</p>
+				<p class="style7">Communication by phone is certainly possible, but any agreements made by phone must be
+					confirmed in writing.</p>
+				<p class="style7">In almost all cases, we prefer written communication to avoid misunderstandings. If an
+					agreement is made by phone, we still require it to be confirmed by email, fax, or letter. In such
+					cases, neither <em>EARS Design</em> nor the buyer can misunderstand anything.</p>
+				<p class="style7"><strong>Sale and shipment</strong></p>
+				<p>Our items are sold according to the description (with photo) on our website, and the price of the
+					items is as stated on our website. Each item we sell has a name by which it can be identified.</p>
+				<p>For all items, full payment (i.e., the price of the item plus any shipping costs) must be received
+					before the item can be transferred or shipped.<br>
+					Payment can be received via:
+				</p>
+				<ol>
+					<li>The bank account of <em>EARS Design</em>.</li>
+					<li>The Paypal account of <em>EARS Design</em>.</li>
+				</ol>
+				<p>Shipping of an item is not mandatory. The buyer can reject the option for shipping in writing (via
+					email, fax, or post). If there is no shipping, the buyer is not obligated to pay shipping costs. The
+					buyer must specify how the purchased item should be delivered to them. <em>EARS Design</em> does not
+					generally deliver items to the buyer.</p>
+				<p><em>EARS Design</em> will confirm receipt of payment and the date of item dispatch (if necessary) by
+					email. The shipping date will also determine the possibility of returning an item or exercising
+					warranty rights.</p>
+				<p>If no shipping occurs, <em>EARS Design</em> will confirm the delivery date (according to the
+					agreement between <em>EARS Design</em> and the buyer) by email.</p>
+				<p><strong>Returns</strong></p>
+				<p>If the item does not satisfy the buyer, they can inform <em>EARS Design</em> within 7 calendar days
+					of the shipping or delivery date (as confirmed in writing by <em>EARS Design</em>) of their
+					intention to return it, providing reasons (what has changed in the buyer’s opinion compared to their
+					previous decision to buy the item). If <em>EARS Design</em> agrees with the buyer's notice, they can
+					return the item to <em>EARS Design</em>. After receiving the item, <em>EARS Design</em> will refund
+					the purchase price minus any original shipping costs to a (post)bank account specified by the buyer.
+				</p>
+				<p><strong>Rating</strong></p>
+				<p>It is very important for <em>EARS Design</em> to know what the buyer thinks about our service and the
+					quality of the purchased item. After the purchase is completed (after shipping or delivery),
+					<em>EARS Design</em> always asks the buyer to provide a rating about the purchase and the item. The
+					buyer is free to provide a rating, how much or what kind they wish to give. <em>EARS Design</em>
+					also asks the buyer if they object to the rating being published with the item in the 'Sold' section
+					of the website.</p>
+				<p>The buyer may decline the request for a rating. <em>EARS Design</em> would greatly appreciate it if
+					the buyer could inform us of their decision.</p>
+			</div>
+			{% endif %}
+			<div id="txt_en" lang="en" style="display: none;">
+				<!-- English version content goes here -->
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<!-- Optional footer content -->
+	</footer>
+
+</body>
+
+</html>

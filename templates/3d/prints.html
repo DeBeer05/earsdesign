@@ -1,0 +1,28 @@
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Select Prints</title>
+</head>
+<body>
+  <h1>Assign Prints</h1>
+  <form method="post" action="/assign_print">
+    <label>STL File:
+      <select name="file_id">
+        {% for file in files %}
+          <option value="{{ file.id }}">{{ file.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Color:
+      <select name="filament_id">
+        {% for filament in filaments %}
+          <option value="{{ filament.id }}">{{ filament.name }} ({{ filament.color }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Assign Print</button>
+  </form>
+  <a href="/">Back to Explorer</a>
+</body>
+</html>

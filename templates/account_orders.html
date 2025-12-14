@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language','nl') }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% if session.get('language')=='nl' %}Mijn bestellingen{% else %}My Orders{% endif %}</title>
+    <style>
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1::before {
+            content: '📦';
+            font-size: 36px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(45, 122, 61, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2d7a3d 0%, #1f5a2d 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(45, 122, 61, 0.15);
+            border-color: rgba(45, 122, 61, 0.3);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #ECFBE3;
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .order-id::before {
+            content: '#';
+            color: #2d7a3d;
+            margin-right: 4px;
+        }
+
+        .order-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            background: rgba(45, 122, 61, 0.05);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .order-meta::before {
+            content: '💳';
+            font-size: 14px;
+        }
+
+        .order-items {
+            margin-top: 12px;
+            background: linear-gradient(135deg, rgba(45, 122, 61, 0.03) 0%, rgba(31, 90, 45, 0.02) 100%);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .order-items-label {
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .order-items-content {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .order-total {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .order-total-label {
+            font-size: 0.75rem;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            -webkit-text-fill-color: #999;
+        }
+
+        .no-orders {
+            text-align: center;
+            color: #666;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(45, 122, 61, 0.03) 0%, rgba(31, 90, 45, 0.02) 100%);
+        }
+
+        .no-orders::before {
+            content: '📭';
+            font-size: 64px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .no-orders p {
+            font-size: 1.1rem;
+            margin: 16px 0;
+        }
+
+        a.button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(45, 122, 61, 0.2);
+            margin-top: 12px;
+        }
+
+        a.button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 122, 61, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+                margin-bottom: 24px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .order-total {
+                align-items: flex-start;
+                font-size: 1.3rem;
+            }
+
+            .no-orders {
+                padding: 40px 20px;
+            }
+
+            .no-orders::before {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+    <div class="container">
+        <h1>{% if session.get('language')=='nl' %}Mijn bestellingen{% else %}My orders{% endif %}</h1>
+
+        {% if orders and orders|length > 0 %}
+        {% for order in orders %}
+        <div class="card">
+            <div class="order-header">
+                <div>
+                    <div class="order-id">{% if session.get('language')=='nl' %}Bestelling {% else %}Order {% endif %}{{
+                        order.id }}</div>
+                    <div class="order-meta">{{ order.payment_method or 'N/A' }}</div>
+                </div>
+                <div class="order-total">
+                    <span class="order-total-label">{% if session.get('language')=='nl' %}Totaal{% else %}Total{% endif
+                        %}</span>
+                    € {{ ('%.2f'|format(order.total_price or 0))|replace('.', ',') }}
+                </div>
+            </div>
+            <div class="order-items">
+                <div class="order-items-label">{% if session.get('language')=='nl' %}Producten{% else %}Items{% endif %}
+                </div>
+                <div class="order-items-content">{{ order.item_name }}</div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="card no-orders">
+            {% if session.get('language')=='nl' %}
+            <p>Je hebt nog geen bestellingen geplaatst.</p>
+            {% else %}
+            <p>You have not placed any orders yet.</p>
+            {% endif %}
+            <p><a href="{{ url_for('producten') }}" class="button">{% if session.get('language')=='nl' %}Naar
+                    producten{% else %}Go shopping{% endif %}</a></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

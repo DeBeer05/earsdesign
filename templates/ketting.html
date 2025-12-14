@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EARS Design | Armbanden</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+
+        /* Product card styling */
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            background-color: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-top {
+            width: 240px;
+            height: 320px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #ff5a5f;
+            margin-bottom: 10px;
+        }
+
+        .availability {
+            font-size: 1rem;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .out-of-stock {
+            color: #dc3545;
+        }
+
+        .add-to-cart-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Container styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .col-lg-5 {
+            flex: 0 0 20%;
+            max-width: 20%;
+            padding: 15px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .col-lg-5 {
+                flex: 0 0 20%;
+                max-width: 25%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .col-lg-5 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
+            .language-switcher {
+                top: 10%;
+                right: 10px;
+            }
+
+            .product-card {
+                width: 90%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .col-lg-5 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .language-switcher {
+                position: absolute;
+                top: 9.5%;
+                right: 5px;
+                flex-direction: column;
+            }
+
+            .product-card {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .card-img-top {
+                width: 100%;
+                height: auto;
+                border-radius: 6px;
+                margin-bottom: 10px;
+            }
+
+            @media (max-width: 400px) {
+                .container {
+                    padding: 0 10px;
+                }
+
+                .language-switcher {
+                    top: 10px;
+                    right: 10px;
+                }
+
+                .card-title {
+                    font-size: 1.1rem;
+                }
+
+                .card-text,
+                .price,
+                .availability {
+                    font-size: 0.95rem;
+                }
+
+                .add-to-cart-btn {
+                    padding: 8px 16px;
+                    font-size: 0.875rem;
+                }
+
+                .card-img-top {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 6px;
+                    margin-bottom: 10px;
+                }
+
+                .card-body {
+                    padding: 12px;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Switcher -->
+    {% include 'header.html' %}
+
+
+
+    <!-- Product Listing -->
+    <div class="container mt-4">
+        <div class="row">
+            {% if products %}
+                {% for product in products %}
+                    <div class="col-lg-5 mb-4">
+                        <a href="{{ url_for('product_details', product_id=product.id) }}" class="card product-card">
+                            <img src="{{ url_for('static', filename='images/' ~ product.image_path) }}" class="card-img-top"
+                                alt="{{ product.product_name }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ product.product_name }}</h5>
+
+                                <!-- Availability text based on language -->
+                                {% if session.get('language') == 'nl' %}
+                                    {% if product.sold == 1 %}
+                                        <p class="text-danger">Uitverkocht</p>
+                                    {% else %}
+                                        <p class="text-success">Op voorraad</p>
+                                    {% endif %}
+                                {% else %}
+                                    {% if product.sold == 1 %}
+                                        <p class="text-danger">Out of stock</p>
+                                    {% else %}
+                                        <p class="text-success">In stock</p>
+                                    {% endif %}
+                                {% endif %}
+
+                                <!-- Price text based on language -->
+                                {% if session.get('language') == 'nl' %}
+                                    <p class="card-text">Prijs: €{{ product.price }}</p>
+                                {% else %}
+                                    <p class="card-text">Price: €{{ product.price }}</p>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col">
+                    {% if session.get('language') == 'nl' %}
+                        <p class="text-center">Geen producten gevonden.</p>
+                    {% else %}
+                        <p class="text-center">No products found</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"
+        integrity="sha384-DS4yYFoJ8C+Eskr0GDAsHsveFm/2QvcJz5XiF8JwGioX1Vn+jp8Q2mgXR0EZ2M1m"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8sh+ViG04eVx4eB/CsLUrH

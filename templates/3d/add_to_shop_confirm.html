@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Item Added to Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">STL Organizer</a>
+            <ul class="navbar-nav ms-auto d-flex flex-row flex-wrap">
+                <li class="nav-item px-2"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('stl_viewer') }}">3D Models</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('upload') }}">Upload</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('filament_manager') }}">Filament</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('shop') }}">Shop</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('calc_price') }}">Calculate Price</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('diaryIndex') }}">dagboek</a></li>
+                <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('archive') }}">Archive</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<div class="container text-center">
+    <div class="alert alert-success shadow-sm p-4">
+        <h4 class="alert-heading">Item successfully added to the shop!</h4>
+        <p><strong>Color:</strong> {{ color }}</p>
+        <p><strong>Price:</strong> €{{ price }}</p>
+        <hr>
+        <a href="/shop" class="btn btn-primary">Go to Shop</a>
+        <a href="{{ url_for('stl_viewer') }}" class="btn btn-secondary ms-2">Back to Home</a>
+        ++++++++++++++++++++++++++++++++++++++++++++++
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

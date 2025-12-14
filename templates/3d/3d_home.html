@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Prints - EARS Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #2d7a3d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #205a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(45, 122, 61, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .search-filter-bar {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #2d7a3d;
+        }
+
+        .category-section {
+            margin-bottom: 48px;
+        }
+
+        .category-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ECFBE3;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .model-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .model-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .model-body {
+            padding: 16px;
+        }
+
+        .model-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .model-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 12px;
+        }
+
+        .model-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .btn-download {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-shop {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-shop:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn.active {
+            background-color: #2d7a3d;
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 122, 61, 0.3);
+        }
+
+        .dynamic-content {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+            margin-bottom: 32px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .dynamic-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .close-section {
+            float: right;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .close-section:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dynamic-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🖨️ 3D Prints Collectie</h1>
+            <p>Ontdek onze collectie 3D prints en modellen</p>
+        </div>
+
+        <div class="action-bar">
+            <button onclick="loadSection('upload')" class="btn btn-primary">⬆️ Upload Nieuw Model</button>
+            <button onclick="loadSection('filament')" class="btn btn-secondary">🎨 Filament Beheer</button>
+            <button onclick="loadSection('shop')" class="btn btn-secondary">🛒 Shop Voorraad</button>
+            <button onclick="loadSection('calc_price')" class="btn btn-secondary">💰 Prijs Calculator</button>
+            <button onclick="loadSection('print_queue')" class="btn btn-secondary">📋 Print Wachtrij</button>
+        </div>
+
+        <div id="dynamicContent" class="dynamic-content"></div>
+
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Zoek modellen..." onkeyup="filterModels()">
+            </div>
+        </div>
+
+        {% if files_by_category %}
+        {% for category, files in files_by_category.items() %}
+        <div class="category-section" data-category="{{ category }}">
+            <h2 class="category-header">{{ category }}</h2>
+            <div class="models-grid">
+                {% for file in files %}
+                <div class="model-card" data-name="{{ file.name }}">
+                    {% if file.image_path %}
+                    <img src="{{ url_for('upload_file', filename=file.image_path.split('/')[-1]) }}" class="model-image"
+                        alt="{{ file.name }}">
+                    {% else %}
+                    <div class="model-image"
+                        style="display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px;">
+                        Geen afbeelding
+                    </div>
+                    {% endif %}
+                    <div class="model-body">
+                        <div class="model-title">{{ file.name }}</div>
+                        <div class="model-price">€{{ '%.2f'|format(file.price|float) }}</div>
+                        <div class="model-actions">
+                            <a href="{{ url_for('download_file', file_id=file.id) }}" class="btn btn-sm btn-download">⬇️
+                                Download</a>
+                            <a href="{{ url_for('add_to_shop', stl_file_id=file.id) }}" class="btn btn-sm btn-shop">🛒
+                                Naar Shop</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div style="text-align: center; padding: 60px 20px; color: #999;">
+            <p style="font-size: 18px; margin-bottom: 16px;">Nog geen 3D modellen geüpload</p>
+            <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload je eerste model</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        let currentSection = null;
+
+        function filterModels() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const cards = document.querySelectorAll('.model-card');
+            const sections = document.querySelectorAll('.category-section');
+
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                if (name.includes(filter)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Hide empty categories
+            sections.forEach(section => {
+                const visibleCards = section.querySelectorAll('.model-card[style=""]');
+                if (visibleCards.length === 0 && filter !== '') {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = '';
+                }
+            });
+        }
+
+        function loadSection(section) {
+            const contentDiv = document.getElementById('dynamicContent');
+            const buttons = document.querySelectorAll('.action-bar .btn');
+
+            // If clicking the same section, close it
+            if (currentSection === section) {
+                contentDiv.classList.remove('show');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                currentSection = null;
+                return;
+            }
+
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show loading
+            contentDiv.innerHTML = '<div class="loading">⏳ Laden...</div>';
+            contentDiv.classList.add('show');
+            contentDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            currentSection = section;
+
+            // Map sections to routes
+            const routes = {
+                'upload': '/3d/upload_content',
+                'filament': '/3d/filament_content',
+                'shop': '/3d/shop_content',
+                'calc_price': '/3d/calc_price_content',
+                'print_queue': '/3d/print_queue_content'
+            };
+
+            // Fetch content
+            fetch(routes[section])
+                .then(response => response.text())
+                .then(html => {
+                    contentDiv.innerHTML = '<button class="close-section" onclick="closeSection()">✕ Sluiten</button>' + html;
+                })
+                .catch(error => {
+                    contentDiv.innerHTML = '<div class="loading">❌ Fout bij laden. <button onclick="loadSection(\'' + section + '\')" class="btn btn-secondary" style="margin-top: 12px;">Opnieuw proberen</button></div>';
+                    console.error('Error loading section:', error);
+                });
+        }
+
+        function closeSection() {
+            const contentDiv = document.getElementById('dynamicContent');
+            const buttons = document.querySelectorAll('.action-bar .btn');
+            contentDiv.classList.remove('show');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            currentSection = null;
+        }
+
+        // Handle form submissions within dynamic content
+        document.addEventListener('submit', function (e) {
+            if (e.target.closest('#dynamicContent')) {
+                e.preventDefault();
+                const form = e.target;
+                const formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.text())
+                    .then(html => {
+                        if (currentSection) {
+                            loadSection(currentSection);
+                        }
+                    })
+                    .catch(error => {
+                        alert('Fout bij verwerken: ' + error);
+                    });
+            }
+        });
+    </script>
+</body>
+
+</html>

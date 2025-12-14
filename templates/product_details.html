@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if request.args.get('lang') == 'en' else 'nl' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.product_name }} | EARS Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            padding-bottom: 120px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 48px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(45, 122, 61, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #2d7a3d 0%, #1f5a2d 100%);
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumb a {
+            color: #2d7a3d;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #1f5a2d;
+        }
+
+        .product-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: auto;
+            max-height: 800px;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 4px solid #fff;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 32px rgba(45, 122, 61, 0.15);
+        }
+
+        .thumbnail-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .thumbnail:hover {
+            border-color: #2d7a3d;
+            transform: scale(1.05);
+        }
+
+        .thumbnail.active {
+            border-color: #2d7a3d;
+            box-shadow: 0 4px 12px rgba(45, 122, 61, 0.2);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #222;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .availability {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border: 2px solid #28a745;
+        }
+
+        .availability::before {
+            content: '✓';
+            font-size: 18px;
+        }
+
+        .unavailable {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+
+        .unavailable::before {
+            content: '✗';
+            font-size: 18px;
+        }
+
+        .description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(45, 122, 61, 0.03) 0%, rgba(31, 90, 45, 0.02) 100%);
+            border-radius: 12px;
+            border-left: 4px solid #2d7a3d;
+        }
+
+        .attributes-section {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 2px solid #ECFBE3;
+        }
+
+        .attributes-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .attributes-title::before {
+            content: '📋';
+            font-size: 28px;
+        }
+
+        .attributes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .attribute {
+            padding: 18px 20px;
+            background: #fff;
+            border-radius: 12px;
+            border: 2px solid rgba(45, 122, 61, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .attribute:hover {
+            border-color: rgba(45, 122, 61, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45, 122, 61, 0.1);
+        }
+
+        .attribute strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d7a3d;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .attribute-value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .add-to-cart-btn {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            padding: 24px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 -4px 20px rgba(45, 122, 61, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #1f5a2d 0%, #2d7a3d 100%);
+            padding: 28px 24px;
+        }
+
+        .add-to-cart-btn::before {
+            content: '🛒';
+            font-size: 28px;
+        }
+
+        @media (max-width: 968px) {
+            .product-header {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .container {
+                padding: 32px 24px;
+                margin: 24px 16px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .price {
+                font-size: 2rem;
+            }
+
+            .main-image {
+                height: 400px;
+            }
+
+            .attributes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('dashboard') }}">Home</a>
+            <span>›</span>
+            <a href="{{ url_for('producten') }}">{{ 'Products' if request.args.get('lang') == 'en' else 'Producten'
+                }}</a>
+            <span>›</span>
+            <span style="color: #999;">{{ product.product_name }}</span>
+        </div>
+
+        <div class="product-header">
+            <div class="image-gallery">
+                {% if images and images|length > 0 %}
+                <img src="{{ url_for('static', filename='images/' ~ images[0]) }}" alt="{{ product.product_name }}"
+                    class="main-image" id="mainImage">
+
+                {% if images|length > 1 %}
+                <div class="thumbnail-grid">
+                    {% for img in images %}
+                    <img src="{{ url_for('static', filename='images/' ~ img) }}"
+                        alt="{{ product.product_name }} thumbnail {{ loop.index }}"
+                        class="thumbnail {{ 'active' if loop.first else '' }}"
+                        onclick="changeMainImage('{{ url_for('static', filename='images/' ~ img) }}', this)">
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <img src="{{ url_for('static', filename='images/placeholder.png') }}"
+                    alt="{{ 'No image' if request.args.get('lang') == 'en' else 'Geen afbeelding' }}"
+                    class="main-image">
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <h1>{{ product.product_name }}</h1>
+
+                <div class="price">€{{ '%.2f'|format(product.price)|replace('.', ',') }}</div>
+
+                {% if product.sold %}
+                <div class="stock-badge unavailable">
+                    {{ 'Sold out' if session.get('language') == 'en' else 'Uitverkocht' }}
+                </div>
+                {% else %}
+                <div class="stock-badge availability">
+                    {{ 'In stock' if session.get('language') == 'en' else 'Op voorraad' }} ({{ product.qty }})
+                </div>
+                {% endif %}
+
+                {% if (request.args.get('lang') == 'en' and product.about_en) or (request.args.get('lang') != 'en' and
+                product.about) %}
+                <div class="description">
+                    {{ product.about_en if session.get('language') == 'en' else product.about }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="attributes-section">
+            <div class="attributes-title">{{ 'Product Details' if session.get('language') == 'en' else 'Productdetails'
+                }}</div>
+            <div class="attributes">
+                {% if product.kleur %}
+                <div class="attribute">
+                    <strong>{{ 'Color' if request.args.get('lang') == 'en' else 'Kleur' }}</strong>
+                    <div class="attribute-value">{{ product.kleur_en if session.get('language') == 'en' else
+                        product.kleur }}</div>
+                </div>
+                {% endif %}
+                {% if product.lengte %}
+                <div class="attribute">
+                    <strong>{{ 'Length' if session.get('language') == 'en' else 'Lengte' }}</strong>
+                    <div class="attribute-value">{{ product.lengte }}</div>
+                </div>
+                {% endif %}
+                {% if product.gewicht %}
+                <div class="attribute">
+                    <strong>{{ 'Weight' if session.get('language') == 'en' else 'Gewicht' }}</strong>
+                    <div class="attribute-value">{{ product.gewicht }}</div>
+                </div>
+                {% endif %}
+                {% if product.grootte_kraal %}
+                <div class="attribute">
+                    <strong>{{ 'Bead Size' if session.get('language') == 'en' else 'Grootte Kraal' }}</strong>
+                    <div class="attribute-value">{{ product.grootte_kraal }}</div>
+                </div>
+                {% endif %}
+                {% if product.ivoor %}
+                <div class="attribute">
+                    <strong>{{ 'Ivory' if session.get('language') == 'en' else 'Ivoor' }}</strong>
+                    <div class="attribute-value">{{ product.ivoor }}</div>
+                </div>
+                {% endif %}
+                {% if product.svarovski %}
+                <div class="attribute">
+                    <strong>Swarovski</strong>
+                    <div class="attribute-value">{{ product.svarovski }}</div>
+                </div>
+                {% endif %}
+                {% if product.grade %}
+                <div class="attribute">
+                    <strong>Grade</strong>
+                    <div class="attribute-value">{{ product.grade }}</div>
+                </div>
+                {% endif %}
+                {% if product.material %}
+                <div class="attribute">
+                    <strong>{{ 'Material' if session.get('language') == 'en' else 'Materiaal' }}</strong>
+                    <div class="attribute-value">{{ product.material }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <button type="submit" class="add-to-cart-btn">
+                {{ 'Add to cart' if session.get('language') == 'en' else 'Toevoegen aan winkelwagen' }}
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function changeMainImage(imgSrc, thumbnail) {
+            document.getElementById('mainImage').src = imgSrc;
+
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

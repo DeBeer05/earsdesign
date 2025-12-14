@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal {% if session.get('language') == 'nl' %}Betaling{% else %}Payment{% endif %}</title>
+    <script
+        src="https://www.paypal.com/sdk/js?client-id=ATuQ3u3jd6t6g5WHXBkhwIQxih_-K2grkiZXk3jDmmCVqJrKUSJFZdibBpl1RygFaglvMlS5JVcuk_20&currency=EUR"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .payment-container {
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .payment-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .payment-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .amount-box {
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .amount-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: #ECFBE3;
+            border-left: 4px solid #2d7a3d;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .info-box h4 {
+            color: #2d7a3d;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+        }
+
+        #paypal-button-container {
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: #2d7a3d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .back-link:hover {
+            color: #205a2d;
+            text-decoration: underline;
+        }
+
+        .order-summary {
+            background: #f9f9f9;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2d7a3d;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .payment-container {
+                padding: 24px;
+            }
+
+            .payment-header h1 {
+                font-size: 24px;
+            }
+
+            .amount-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>🅿️ PayPal</h1>
+            <p>
+                {% if session.get('language') == 'nl' %}
+                Veilige betaling via PayPal
+                {% else %}
+                Secure payment via PayPal
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="amount-box">
+            <div class="amount-label">
+                {% if session.get('language') == 'nl' %}
+                Bedrag te betalen:
+                {% else %}
+                Amount to pay:
+                {% endif %}
+            </div>
+            <div class="amount-value">€{{ total_price }}</div>
+        </div>
+
+        <div class="order-summary">
+            <div class="summary-item">
+                <span>{% if session.get('language') == 'nl' %}Producten:{% else %}Items:{% endif %}</span>
+                <span id="item-count">-</span>
+            </div>
+            <div class="summary-item">
+                <span>{% if session.get('language') == 'nl' %}Totaal:{% else %}Total:{% endif %}</span>
+                <span>€{{ total_price }}</span>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>
+                {% if session.get('language') == 'nl' %}
+                ✓ Veilige betaling
+                {% else %}
+                ✓ Secure payment
+                {% endif %}
+            </h4>
+            <p>
+                {% if session.get('language') == 'nl' %}
+                Je betaling wordt verwerkt door PayPal. Je persoonlijke gegevens blijven beveiligd.
+                {% else %}
+                Your payment is processed by PayPal. Your personal data remains secure.
+                {% endif %}
+            </p>
+        </div>
+
+        <div id="paypal-button-container"></div>
+
+        <a href="{{ url_for('checkout') }}" class="back-link">
+            ←
+            {% if session.get('language') == 'nl' %}
+            Terug naar betaalmethoden
+            {% else %}
+            Back to Payment Methods
+            {% endif %}
+        </a>
+    </div>
+
+    <script>
+        // Update item count
+        const cartItems = {{ session.get('cart', []) | tojson }};
+        document.getElementById('item-count').textContent = cartItems.length;
+
+        paypal.Buttons({
+            createOrder: function (data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '{{ total_price }}'
+                        }
+                    }]
+                });
+            },
+            onApprove: function (data, actions) {
+                return actions.order.capture().then(function (orderData) {
+                    // Send order data to backend to save in database
+                    return fetch('/paypal-order-complete', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            orderID: orderData.id,
+                            email: orderData.payer?.email_address || 'noemail@example.com',
+                            name: orderData.payer?.name?.given_name || 'Guest'
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(result => {
+                            if (result.success) {
+                                // Redirect to success page with PayPal order ID
+                                window.location.href = '/pay/paypal/success?order_id=' + result.order_id + '&paypal_order_id=' + orderData.id;
+                            } else {
+                                alert('{% if session.get("language") == "nl" %}Fout bij het opslaan van de bestelling.{% else %}Error saving order.{% endif %}');
+                            }
+                        });
+                });
+            },
+            onError: function (err) {
+                console.error(err);
+                alert('{% if session.get("language") == "nl" %}Er is een fout opgetreden bij het verwerken van je betaling.{% else %}An error occurred while processing your payment.{% endif %}');
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+
+</html>

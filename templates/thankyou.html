@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if session.get('language') == 'nl' %}Bedankt voor je bestelling{% else %}Thank You for Your Order{% endif
+        %}</title>
+    <style>
+        /* styles unchanged */
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+    <h1>
+        {% if session.get('language') == 'nl' %}
+        Bedankt voor je bestelling!
+        {% else %}
+        Thank you for your order!
+        {% endif %}
+    </h1>
+
+    {% if products %}
+    <h2>
+        {% if session.get('language') == 'nl' %}
+        Je hebt de volgende producten besteld:
+        {% else %}
+        You've ordered the following products:
+        {% endif %}
+    </h2>
+    <ul>
+        {% for product in products %}
+        <li>
+            <img src="static/images/{{ product.image_path }}" alt="{{ product.product_name }}">
+            <div>
+                <strong>{{ product.product_name }}</strong> - €{{ '%.2f'|format(product.price) }}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    <p class="total">
+        <strong>
+            {% if session.get('language') == 'nl' %}
+            Totaalbedrag:
+            {% else %}
+            Total amount:
+            {% endif %}
+        </strong> €{{ '%.2f'|format(total_price) }}
+    </p>
+    {% else %}
+    <p>
+        {% if session.get('language') == 'nl' %}
+        Je winkelwagen was leeg.
+        {% else %}
+        Your cart was empty.
+        {% endif %}
+    </p>
+    {% endif %}
+
+    <p>
+        {% if session.get('language') == 'nl' %}
+        We hebben je bestelling ontvangen en verwerken deze zo snel mogelijk.
+        Indien uw gekozen heeft voor betaling met overschrijving ....
+        indien uw heeft gekozen voor betaling met een betaalverzoek sturen we u z.s.m. een betaalverzoek via de mail.
+        {% else %}
+        We’ve received your order and will process it as soon as possible.
+        Incase you have chosen for payment through bank transfer ....
+        Incase you have chosen for payment through payment request we will send you a payment request through your email
+        asap.
+        {% endif %}
+    </p>
+    {% if not session.get('username') %}
+    <div
+        style="background: #ECFBE3; border-left: 4px solid #2d7a3d; padding: 20px; border-radius: 6px; margin: 20px 0;">
+        <h3 style="color: #2d7a3d; margin-top: 0;">
+            {% if session.get('language') == 'nl' %}
+            📦 Maak een account aan
+            {% else %}
+            📦 Create an account
+            {% endif %}
+        </h3>
+        <p style="margin: 10px 0 15px 0; color: #333;">
+            {% if session.get('language') == 'nl' %}
+            Wil je deze bestelling en toekomstige aankopen zien? Maak snel een account aan om je bestellingsgeschiedenis
+            in te zien.
+            {% else %}
+            Want to track this order and see your purchase history? Create a free account in seconds to view all your
+            orders in one place.
+            {% endif %}
+        </p>
+        <a href="{{ url_for('register') }}"
+            style="display: inline-block; background: #2d7a3d; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+            {% if session.get('language') == 'nl' %}
+            Account aanmaken
+            {% else %}
+            Create Account
+            {% endif %}
+        </a>
+        <span style="margin-left: 15px; color: #666;">
+            {% if session.get('language') == 'nl' %}
+            Of <a href="{{ url_for('login') }}" style="color: #2d7a3d; text-decoration: none; font-weight: 600;">log
+                in</a> als je al een account hebt
+            {% else %}
+            Or <a href="{{ url_for('login') }}" style="color: #2d7a3d; text-decoration: none; font-weight: 600;">log
+                in</a> if you already have an account
+            {% endif %}
+        </span>
+    </div>
+    {% endif %}
+    <a href="/" class="button">
+        {% if session.get('language') == 'nl' %}
+        Terug naar de homepage
+        {% else %}
+        Back to homepage
+        {% endif %}
+    </a>
+</body>
+
+</html>

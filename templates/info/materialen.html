@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EARS Design | Materiaal</title>
+	{% include 'header.html' %}
+	<style>
+		:root {
+			--bg: #ffffff;
+			--text: #222;
+			--muted: #5a5a5a;
+			--primary: #000000;
+			--border: #e5e7eb;
+			--surface: #f8fafc;
+		}
+
+
+
+		.page {
+			width: 90%;
+			margin: 0;
+			padding: 16px;
+			/* set to 0 if you want edge-to-edge */
+		}
+
+		.layout {
+			width: 100%;
+			grid-template-columns: 240px minmax(0, 1fr);
+		}
+
+
+
+		@media (max-width: 900px) {
+			.layout {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		/* Keep the existing sidebar include as-is */
+		.content {
+			background: transparent;
+			/* full-bleed feel */
+			border: none;
+			border-radius: 0;
+			padding: 0 8px;
+			/* lighter padding */
+		}
+
+		.section-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding-bottom: 12px;
+			border-bottom: 1px solid var(--border);
+			margin-bottom: 16px;
+		}
+
+		.section-title {
+			margin: 0;
+			font-size: 22px;
+			font-weight: 700;
+			letter-spacing: 0.2px;
+		}
+
+		.quick-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px 12px;
+			font-size: 14px;
+		}
+
+		.quick-links a {
+			color: var(--primary);
+			text-decoration: none;
+			padding: 6px 10px;
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			background: #fff;
+		}
+
+		.card {
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 16px;
+			margin: 16px 0;
+		}
+
+		.card h3 {
+			margin: 0 0 8px;
+			font-size: 18px;
+			color: #DDF7CE;
+		}
+
+		.muted {
+			color: var(--muted);
+		}
+
+		.img-wrap {
+			margin: 12px 0;
+			border-radius: 10px;
+			overflow: hidden;
+		}
+
+		.img-wrap img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		.back-top {
+			margin-top: 8px;
+		}
+
+		.back-top a {
+			color: var(--primary);
+			text-decoration: none;
+		}
+
+		.img-wrap {
+			text-align: center;
+			width: 30%;
+		}
+
+		.h3 {
+			color: #DDF7CE;
+		}
+	</style>
+</head>
+
+<body>
+	<a id="top" aria-hidden="true"></a>
+	<div class="page">
+		<div class="layout">
+			{% include 'info/sidebar.html' %}
+			<main class="content">
+				<div class="section-header">
+					<h1 class="section-title">
+						{% if session.get('language') == 'nl' %}Materiaal{% else %}Material{% endif %}
+					</h1>
+					<nav class="quick-links" aria-label="Snelkoppelingen">
+						<a href="#grades">Grades</a>
+						<a href="#vermeil">{% if session.get('language') == 'nl' %}Vermeil{% else %}Vermeil{% endif
+							%}</a>
+						<a href="#sterling">{% if session.get('language') == 'nl' %}Sterling zilver{% else %}Sterling
+							silver{% endif %}</a>
+						<a href="#fluoriet">{% if session.get('language') == 'nl' %}Fluoriet{% else %}Fluorite{% endif
+							%}</a>
+						<a href="#granaat">{% if session.get('language') == 'nl' %}Granaat{% else %}Garnet{% endif
+							%}</a>
+						<a href="#kristal">{% if session.get('language') == 'nl' %}Kristal{% else %}Crystal{% endif
+							%}</a>
+						<a href="#swarovski">Swarovski</a>
+						<a href="#lapis">Lapis lazuli</a>
+						<a href="#karaat">{% if session.get('language') == 'nl' %}Karaat{% else %}Karat{% endif %}</a>
+					</nav>
+				</div>
+				<div id="txt_nl" style="display:inline" dir="ltr" lang="nl">
+					<p align="center" class="style8">Material</p>
+					<!-- Title already rendered above -->
+
+					<!-- Title already rendered above -->
+					{% if session.get('language') == 'nl' %}
+					<div id="grades" class="card">
+						<h3>Grades</h3>
+						<div class="img-wrap">
+							<img src="/static/images/jewelery_grades.jpg" alt="Jewelry grades overview">
+						</div>
+						<p class="back-top"><a href="#top">Back to top</a></p>
+					</div>
+					<div id="vermeil" class="card">
+						<h3>{% if session.get('language') == 'nl' %}Vermeil{% else %}Vermeil{% endif %}</h3>
+						sterling zilver met een 14-karaats gouden laagje. Om in aanmerking te komen als vermeil het goud
+						met een laagje van een ander materiaal mag niet vermeil genoemd worden.</p>
+						<p>Vermeil kan geproduceerd worden door vuur vergulding of door electrolyse. De originele vuur
+							vergulding methode werd ontwikkeld in Frankrijk midden 17e eeuw. Frankrijk verbood later
+							echter
+							de productie van vermeil, omdat door de jaren heen kunstenaars blind werden door het
+							mercurium
+							dat bij het fabricageproces werd gebruikt. Vandaag de dag wordt vermeil veilig geproduceerd
+							met
+							behulp van electrolyse.</p>
+						<p>Het Witte Huis in Washington heeft een collectie van vermeil bestek dat getoond wordt in de
+							Vermeil Kamer, als het niet gebruik wordt.</p>
+						<p>N.B:: de vermeil kralen, sluiting en draad die zijn gebruikt in de ontwerpen van <em>EARS
+								Design</em> hebben altijd een laagje van 24-karaats goud tenzijn het anders in de
+							beschrijving vermeld staat.</p>
+						<p><a href="#top">Terug naar boven</a><strong><a name="sterling"></a></strong></p>
+						{% else %}
+						<p align="left" class="style7"><strong>Vermeil</strong></p>
+						<p>Vermeil, also known as gilded silver, is a combination of sterling silver, gold, and other
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						silver with a 14-carat gold layer. To qualify as vermeil, the gold must be at least 10-carat,
+						material cannot be called vermeil.</p>
+						<p>Vermeil can be produced by fire gilding or electrolysis. The original fire gilding method was
+							developed in France in the mid-17th century. However, France later banned the production of
+							vermeil because over the years, artists became blind due to the mercury used in the
+							manufacturing process. Today, vermeil is safely produced using electrolysis.</p>
+						<p>The White House in Washington has a collection of vermeil cutlery, which is displayed in the
+							Vermeil Room when not in use.</p>
+						<p>Note: The vermeil beads, clasps, and wire used in the designs of <em>EARS Design</em> always
+							have
+							a layer of 24-carat gold unless otherwise stated in the description.</p>
+						<p><a href="#top">Back to top</a><strong><a name="sterling"></a></strong></p>
+						{% endif %}
+						<hr>
+						{% if session.get('language') == 'nl' %}
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						(Vertaald uit het Engels van een onderdeel van een artikel uit Wikipedia, de vrije
+					</div>
+
+					<div id="sterling" class="card">
+						<h3>{% if session.get('language') == 'nl' %}Sterling zilver{% else %}Sterling Silver{% endif %}
+						</h3>
+						<p>Sterling zilver is een legering van zilver van 92,5% puur zilver en 7,5% andere metalen,
+							meestal
+							taaiheid van het zilver en een hoog edelmetaal gehalte wordt behouden. Koper kan worden
+							vervangen door andere metalen. Een recente ontwikkeling is het gebruik van germanium om de
+							vuuraanslag bij de fabricage te verminderen en om een hogere weerstand te geven voor
+							kleurverlies. De legering met germanium wordt echter nog niet wijd gebruikt, omdat er nog
+							vragen
+							worden gesteld over de effectiviteit van het kleurbverlies en de moeite om de legering te
+							verwerken.</p>
+						<p>De meeste recente ontwikkeling heet Carrs Lustre Silver, waarbij in de legering het koper is
+							vervangen door maximaal 10 andere elementen die zorgen voor een weerstand tegen
+							kleurverlies,
+							vuuraanslag uitsluiten en verwerkingsmogelijkheden geven die dichtbij of beter zijn dan
+							standaard sterling zilver.</p>
+						<p><a href="#top">Terug naar boven</a><strong><a name="fluoriet"></a></strong></p>
+						{% else %}
+						<p><strong>Sterling Silver</strong><br>
+							(Versions from English from an article section in Wikipedia, the free encyclopedia.)</p>
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						usually copper. The minimum thousandth part of purity is 925.</p>
+						toughness of the silver and a high precious metal content. Copper can be replaced with other
+						metals. A recent development is the use of germanium to reduce fire tarnish during manufacturing
+						and provide higher resistance to color loss. However, the alloy with germanium is not yet widely
+						used, as there are still questions about its effectiveness in preventing color loss and the
+						difficulty of processing the alloy.</p>
+						<p>The most recent development is called Carrs Lustre Silver, in which copper is replaced by up
+							to
+							10 other elements that provide resistance to color loss, exclude fire tarnish, and offer
+							processing capabilities that are close to or better than standard sterling silver.</p>
+						<p><a href="#top">Back to top</a><strong><a name="fluorite"></a></strong></p>
+						{% endif %}
+
+						<hr>
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						<p><strong>Fluoriet of vloeispaat</strong></p>
+					</div>
+
+					<div id="fluoriet" class="card">
+						{% if session.get('language') == 'nl' %}
+						<h3>Fluoriet of vloeispaat</h3>
+						<p>Mineraal<br>
+							Chemische formule CaF2 {Ce,Y}<br>
+							Kleur kleurloos, groen, blauw, geel, rood<br>
+							Streepkleur wit<br>
+							Hardheid 4<br>
+							Gemiddelde dichtheid 3010-3250 kg/m3<br>
+							Glans glasglans<br>
+							Splijting [111], volkomen<br>
+							Habitus kubus,okt., dodek.
+						</p>
+						<p><em>Kristaloptiek</em></p>
+						<p>Overige eigenschappen<br>
+							Chemisch gedrag dikwijls fluorescent in UV-licht en kathodestralen<br>
+							Radioactiviteit niet radioactief
+						</p>
+						<p><em>Bijzondere kenmerken</em></p>
+						<p>Het mineraal vloeispaat of fluoriet is calcium-fluoride met de chemische formule CaF2.</p>
+						<p><em>Eigenschappen</em></p>
+						<p>In zuivere vorm is het kleurloos maar afhankelijk van de sporenelementen die het bevat kan
+							het verschillende kleuren hebben. Sommige specimina zijn amethistachtig, andere gelig of
+							blauw soms zelf rood. De gemiddelde dichtheid van fluoriet is 3,13 en de hardheid is 4, daar
+							fluoriet het typemineraal voor die hardheid is. Fluoriet is niet radioactief.</p>
+						<p><em>Naamgeving</em></p>
+						<p>De namen fluoriet en vloeispaat zijn eigenlijk afgeleid van hetzelfde woord; het Latijnse
+							fluere betekent "stromen, vloeien". De naam van het element fluor is ervan afgeleid. Het
+							mineraal moet niet verward worden met veldspaat, dat een tectosilicaat is.</p>
+						<p><em>Voorkomen</em></p>
+						<p>Het komt vaak in aders voor samen met bariet, kwarts en calciet. Het is een algemeen
+							voorkomend mineraal, vooral in lagen van pneumatolytische oorsprong en het is een primair
+							mineraal in graniet.</p>
+						<p><em>Industri&euml;le toepassing</em></p>
+						<p>De prachtige blauwe vorm die gevonden wordt in Derbyshire (Engeland) wordt onder de naam Blue
+							John wel voor ornamentele doeleinden gebruikt maar het mineraal is te zacht om als edelsteen
+							gebruikt te worden. Wanneer het mineraal gekrast wordt of blootgesteld aan ultraviolet licht
+							fluoresceert het vaak.</p>
+						<p>Vloeispaat wordt als vloeimiddel (flux) gebruikt in de productie van staal, in het maken van
+							opalescerend glas, emaille voor keukengerei. Het is ook de voornaamste bron voor de
+							productie van waterstoffluoride HF en daarmee voor de fluorchemie. Verder wordt CaF2
+							gebruikt voor lenzen van optische apparatuur of monsterhouders van spectrometers.</p>
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						{% else %}
+						<h3>Fluorite or Fluorspar</h3>
+						<p>Mineral<br>
+							Chemical formula: CaF₂ {Ce,Y}<br>
+							Color: colorless, green, blue, yellow, red<br>
+							Streak color: white<br>
+							Hardness: 4<br>
+							Average density: 3010–3250 kg/m³<br>
+							Luster: vitreous<br>
+							Cleavage: [111], perfect<br>
+							Habit: cube, octahedron, dodecahedron
+						</p>
+						<p><em>Crystal optics</em></p>
+						<p>Other properties:<br>
+							Chemical behavior: often fluorescent under UV light and cathode rays<br>
+							Radioactivity: non-radioactive
+						</p>
+						<p><em>Special characteristics</em></p>
+						<p>The mineral fluorspar or fluorite is calcium fluoride with the chemical formula CaF₂.</p>
+						<p><em>Properties</em></p>
+						<p>In its pure form, it is colorless, but depending on the trace elements it contains, it can
+							have various colors. Some specimens resemble amethyst, others are yellowish or blue,
+							sometimes even red. The average density of fluorite is 3.13, and the hardness is 4, as
+							fluorite is the type mineral for that hardness. Fluorite is not radioactive.</p>
+						<p><em>Naming</em></p>
+						<p>The names "fluorite" and "fluorspar" are actually derived from the same word; the Latin
+							"fluere" means "to flow." The name of the element fluorine is derived from it. The mineral
+							should not be confused with feldspar, which is a tectosilicate.</p>
+						<p><em>Occurrence</em></p>
+						<p>It often occurs in veins along with barite, quartz, and calcite. It is a commonly occurring
+							mineral, especially in layers of pneumatolytic origin, and is a primary mineral in granite.
+						</p>
+						<p><em>Industrial applications</em></p>
+						<p>The beautiful blue variety found in Derbyshire (England), known as Blue John, is sometimes
+							used for ornamental purposes, but the mineral is too soft to be used as a gemstone. When
+							scratched or exposed to ultraviolet light, the mineral often fluoresces.</p>
+						<p>Fluorspar is used as a flux in steel production, in making opalescent glass, and enamel for
+							cookware. It is also the main source for the production of hydrofluoric acid (HF) and thus
+							for fluorine chemistry. Additionally, CaF₂ is used for lenses in optical instruments or
+							sample holders in spectrometers.</p>
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						{% endif %}
+					</div>
+
+					<div id="granaat" class="card">
+						<h3>{% if session.get('language') == 'nl' %}Granaat (mineraal){% else %}Garnet (mineral){% endif
+							%}</h3>
+						{% if session.get('language') == 'nl' %}
+						<p>De granaatgroep bevat mineralen met een rhombisch dodecahedron en trapezohedron
+							kristalstructuur. Het zijn nesosilicaten met de algemene formule A₃B₂(SiO₄)₃. De chemische
+							elementen in granaten bevatten calcium, magnesium, aluminium, ijzer²⁺, ijzer³⁺, chroom,
+							mangaan en titanium. Granaten laten geen splijting zien. De hardheid is 6,5 - 7,5 en
+							granaten kunnen transparant tot opaak zijn.</p>
+						<p>De naam "granaat" is afkomstig van het Latijnse woord <em>granatus</em>, en refereert aan
+							<em>malum granatum</em> (granaatappel), een plant met rode zaden die lijken op sommige
+							granaatkristallen.
+						</p>
+						<p>Granaten zijn, in tegenstelling tot wat vaak gedacht wordt en de naam suggereert, niet altijd
+							rood, maar kunnen paars, rood, oranje, geel, groen, bruin, zwart of kleurloos zijn. In 1998
+							werd in Bekily, Madagaskar, voor het eerst een blauw-roze granaat gevonden. Deze variant
+							geldt als zeer zeldzaam.</p>
+						<p>De meest voorkomende zes varianten zijn pyroop, almandien, spessartiet, grossulaar, uvaroviet
+							en andradiet. Deze komen voor in twee vaste oplossingsreeksen:</p>
+						<p>* 1. pyroop-almandien-spessartiet<br>* 2. uvaroviet-grossulaar-andradiet</p>
+						<p>* 1 De granaatgroep<br>o 1.1 Grossulaar<br>o 1.2 Pyroop<br>o 1.3 Almandien<br>o 1.4
+							Spessartiet<br>o 1.5 Uvaroviet<br>o 1.6 Andradiet</p>
+						{% else %}
+						<p><strong>Garnet (mineral)</strong></p>
+						<p>The garnet group includes minerals with a rhombic dodecahedron and trapezohedron crystal
+							structure. They are nesosilicates with the general formula A₃B₂(SiO₄)₃. The chemical
+							elements in
+							garnets include calcium, magnesium, aluminum, iron²⁺, iron³⁺, chromium, manganese, and
+							titanium.
+							Garnets show no cleavage. The hardness is 6.5–7.5, and garnets can be transparent to opaque.
+						</p>
+						<p>The name "garnet" comes from the Latin word *granatus*, referring to *malum granatum*
+							(pomegranate), a plant with red seeds resembling some garnet crystals.</p>
+						<p>Contrary to what is often assumed—and what the name suggests—garnets are not always red; they
+							can
+							be purple, red, orange, yellow, green, brown, black, or colorless. In 1998, a blue-pink
+							garnet
+							was discovered for the first time in Bekily, Madagascar. This variety is considered
+							extremely
+							rare.</p>
+						<p>The six most common types are pyrope, almandine, spessartine, grossular, uvarovite, and
+							andradite. These occur in two solid solution series:</p>
+						<p>* 1. pyrope–almandine–spessartine<br>
+							* 2. uvarovite–grossular–andradite</p>
+						<p>* 1 The garnet group<br>
+							o 1.1 Grossular<br>
+							o 1.2 Pyrope<br>
+							o 1.3 Almandine<br>
+							o 1.4 Spessartine<br>
+							o 1.5 Uvarovite<br>
+							o 1.6 Andradite<br>
+						</p>
+						{% endif %}
+
+						{% if session.get('language') == 'nl' %}
+						<p><em>Grossulaar</em></p>
+						<p>Grossulaar is een calcium-aluminiumgranaat (formule Ca₃Al₂(SiO₄)₃) waar de calcium deels
+							vervangen kan worden door ijzer 2+ en het aluminium door ijzer 3+. De naam is afgeleid van
+							de
+							botanische naam van de kruisbes, *grossularia*, refererend aan de groene granaat die in
+							Siberië
+							gevonden wordt. Ook kaneel-bruine, rode en gele varianten komen voor. Door de lagere
+							hardheid
+							dan zirkoon, waar de gele kristallen op lijken, worden ze ook wel hessoniet genoemd, uit het
+							Grieks, wat "inferieur" betekent. Grossulaar wordt in contactmetamorfe kalkstenen gevonden
+							met
+							vesuvianiet, diopsiet, wollastoniet en werneriet.</p>
+						<p><em>Pyroop</em></p>
+						<p>Pyroop, van het Latijnse *pyropos*, betekent "vuurachtig". Het zijn robijnrode
+							magnesium-aluminiumsilicaten volgens de formule Mg₃Al₂(SiO₄)₃. Het magnesium kan deels door
+							calcium en ijzer 2+ vervangen worden. De kleur van pyroop kan variëren van diep rood tot
+							bijna
+							zwart. Transparante pyropen worden als edelstenen gebruikt.</p>
+						<p>Pyroop is een indicatief mineraal voor hogedrukgesteenten. De mantelgesteenten peridotiet en
+							eclogiet bevatten meestal een variant van pyroop.</p>
+						<p><em>Almandien</em></p>
+						<p>Almandien, ook wel almandiet genoemd, is ook bekend onder de naam "karbonkel" (Latijn:
+							"kleine
+							vonk"). De naam almandien is afgeleid van Alabanda, een regio in Klein-Azië waar dit
+							mineraal
+							van oudsher gedolven werd. Almandien is een ijzer-aluminiumgranaat, Fe₃Al₂(SiO₄)₃; de diep
+							rode
+							transparante stenen worden vaak als edelsteen gebruikt. Almandien komt voor in metamorfe
+							gesteenten zoals mica schisten, samen met mineralen als stauroliet, kyaniet, andalusiet en
+							anderen.</p>
+						<p><em>Spessartiet</em></p>
+						<p>Spessartiet of spessartien is een mangaan-aluminiumgranaat, Mn₃Al₂(SiO₄)₃. Het is vernoemd
+							naar
+							Spessart in Beieren. De grootste voorkomens worden gevonden in pegmatieten en in bepaalde
+							laaggradige metamorfe phyllieten. Mooie oranje-gele spessartieten worden in Madagaskar
+							gevonden.
+							Paars-rode spessartiet komt voor in rhyolieten in Colorado en Maine.</p>
+						<p><em>Uvaroviet</em></p>
+						<p>Uvaroviet is een calcium-chroomgranaat met formule Ca₃Cr₂(SiO₄)₃. Het is een redelijk
+							zeldzame
+							granaat, helder groen van kleur, veel gevonden als kleine kristallen met chromiet in
+							peridotieten, serpentinieten en kimberlieten. Soms worden ze in kristallijne marmers en
+							schisten
+							gevonden. Het mineraal komt vooral voor in de Oeral in Rusland en Outokumpu in Finland.</p>
+						<p><em>Andradiet</em></p>
+						<p>Andradiet is een calcium-ijzergranaat, Ca₃Fe₂(SiO₄)₃, met variabele compositie en kan rood,
+							geel,
+							bruin, groen of zwart zijn. Andradiet wordt gevonden in diepe magmatische gesteenten zoals
+							syeniet en in serpentinieten, schisten en kristallijne kalksteen.</p>
+
+						<p>Granaten komen zeer veel voor in de onderkorst en mantel en spelen zo een grote rol in het
+							chemische begrip van de aarde.</p>
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+
+						<p><em>Grossular</em></p>
+						<p>Andradiet is een calcium-ijzergranaat, Ca₃Fe₂(SiO₄)₃, met variabele compositie en kan rood,
+							geel,
+							bruin, groen of zwart zijn. Andradiet wordt gevonden in diepe magmatische gesteenten zoals
+							syeniet en in serpentinieten, schisten en kristallijne kalksteen.</p>
+
+						<p>Granaten komen zeer veel voor in de onderkorst en mantel en spelen zo een grote rol in het
+							chemische begrip van de aarde.</p>
+						<p><a href="#top">Terug naar boven</a><strong><a name="kristal"></a></strong></p>
+						<p><em>Grossular</em></p>
+						<p>Grossular is a calcium-aluminum garnet (formula Ca₃Al₂(SiO₄)₃) in which calcium may be
+							partially
+							replaced by iron²⁺ and aluminum by iron³⁺. The name is derived from the botanical name for
+							the
+							gooseberry, *grossularia*, referencing the green garnet found in Siberia. Cinnamon-brown,
+							red,
+							and yellow variants also occur. Due to its lower hardness than zircon, which the yellow
+							crystals
+							resemble, it is also called hessonite, from the Greek for "inferior." Grossular is found in
+							(wernerite).</p>
+
+						<p><em>Pyrope</em></p>
+						<p>Pyrope, from Latin *pyropos*, means "fiery." These are ruby-red magnesium-aluminum silicates
+							with
+							the formula Mg₃Al₂(SiO₄)₃. Magnesium may be partially replaced by calcium and iron²⁺. Pyrope
+							ranges in color from deep red to nearly black. Transparent pyropes are used as gemstones.
+						</p>
+						usually contain a pyrope variant.</p>
+
+						<p><em>Almandine</em></p>
+						<p>Almandine, also called almandite, is also known as "carbuncle" (Latin: "little spark"). The
+							name
+							almandine derives from Alabanda, a region in Asia Minor where the mineral was historically
+							often used as gemstones. It occurs in metamorphic rocks such as mica schists, alongside
+							minerals
+							like staurolite, kyanite, and andalusite.</p>
+
+						<p><em>Spessartine</em></p>
+						<p>Spessartine or spessartite is a manganese-aluminum garnet, Mn₃Al₂(SiO₄)₃. It is named after
+							phyllites. Beautiful orange-yellow spessartines are found in Madagascar. Purple-red
+							varieties
+							occur in rhyolites in Colorado and Maine.</p>
+
+						<p><em>Uvarovite</em></p>
+						garnet, bright green in color, commonly found as small crystals with chromite in peridotites,
+						serpentinites, and kimberlites. It is also sometimes found in crystalline marbles and schists.
+						<p class="back-top"><a href="#top">Back to top</a></p>
+
+					</div>
+
+					<div id="kristal" class="card">
+						<h3>{% if session.get('language') == 'nl' %}Kristal (glas){% else %}Crystal (glass){% endif %}
+						</h3>
+						yellow, brown, green, or black. It is found in deep igneous rocks like syenite, as well as in
+						serpentinites, schists, and crystalline limestone.</p>
+
+						<p>Garnets are abundant in the lower crust and mantle and play an important role in
+							understanding
+							the Earth's chemical composition.</p>
+						<p><a href="#top">Back to top</a><strong><a name="kristal"></a></strong></p>
+						{% endif %}
+
+						<hr>
+						{% if session.get('language') == 'nl' %}
+						<p><strong>Kristal (glas)</strong></p>
+						<p>Kristal is materiaal dat bestaat uit glas dat een zekere hoeveelheid loodoxide bevat.</p>
+						<p>De Engelse glasmaker George Ravenscroft ontdekte het maken van loodkristalglas in 1676.</p>
+						<p>Let wel, in natuurwetenschappelijke zin is kristalglas in feite geen kristal, omdat de
+							moleculen
+							niet in een regelmatige structuur zijn gerangschikt. Glas bestaat uit een mengeling van
+							siliciumdioxide (voornaamste bestanddeel van kwartszand) en metaaloxiden. Door het te
+							verhitten,
+							smelt het tot een dikke substantie die makkelijk te vormen (blazen) is en door afkoeling
+							hard
+							wordt, waarbij geen kristalstructuur ontstaat: glas is eigenlijk, natuurkundig bezien, een
+							sterk
+						<p>Glas waaraan in zekere mate lood is toegevoegd mag kristal heten. Volgens Europese
+							regelgeving
+							moet kristal meer dan tien procent loodoxide bevatten. Als het meer dan 30 procent lood
+							bevat,
+							is het hoog loodkristal zoals Swarovski (circa 32 procent lood).</p>
+						<p>Hoe hoger het loodgehalte hoe hoger de brekingsindex. Een materiaal met een hoge
+							brekingsindex
+							vertoont meer schittering en heeft een rijker kleurenspectrum. Het is overigens niet gezond
+							om
+							in dergelijk sterk loodhoudend glas dranken te bewaren daar er bij langdurig contact van het
+							glas met de inhoud meetbare hoeveelheden lood uit het glas in de vloeistof kunnen oplossen.
+						</p>
+						röntgen- en gammastraling tegenhoudt.</p>
+
+						<p><em>Normen</em></p>
+						<p>Benaming — Loodgehalte<br>
+							Glas — minder dan 4%<br>
+							Kristal — meer dan 10%<br>
+							Loodkristal — minstens 24%<br>
+							Hoog loodkristal — meer dan 30%</p>
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						<p>Benaming — Loodgehalte<br>
+							Kristal — vanaf 1%</p>
+
+						<p>Enkele merken (soort — Loodgehalte)<br>
+							Swarovski — 32%<br>
+							Oostenrijks Riedel kristal — 24%<br>
+							Iers Waterford kristal — 32%<br>
+							Frans Baccarat kristal — 34%</p>
+
+						<p><a href="#top">Terug naar boven</a><strong><a name="swarovski" id="swarovski"></a></strong>
+						</p>
+						{% else %}
+						<p><strong>Crystal (glass)</strong></p>
+						<p>Crystal refers to glass that contains a certain amount of lead oxide.</p>
+						<p>The English glassmaker George Ravenscroft discovered the production of lead crystal glass in
+							1676.</p>
+						<p>Note that in a scientific sense, crystal glass is not truly a crystal, since its molecules
+							are
+							not arranged in a regular lattice. Glass is a mixture of silicon dioxide (the main component
+							of
+							quartz sand) and metal oxides. When heated, it melts into a thick substance that can be
+							easily
+							shaped (blown), and upon cooling, it hardens without forming a crystal structure: in
+							physics,
+						<p>Glass with a certain amount of added lead can be called crystal. According to European
+							regulations, crystal must contain more than ten percent lead oxide. If it contains more than
+							30
+							percent lead, it is classified as high-lead crystal, such as Swarovski (about 32 percent
+							lead).
+						</p>
+						<p>The higher the lead content, the higher the refractive index. A material with a high
+							refractive
+							index displays more brilliance and a richer color spectrum. However, it is not advisable to
+							store beverages in such highly leaded glass for long periods, as measurable amounts of lead
+							can
+						<p>Glass with high lead content is also used in the nuclear industry, as the lead blocks X-rays
+							and
+							gamma radiation.</p>
+
+						<p>European Community standard:</p>
+						<p>Designation — Lead content<br>
+							Glass — less than 4%<br>
+							Crystal — more than 10%<br>
+							Lead crystal — at least 24%<br>
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						<p>United States standard:</p>
+					</div>
+
+					<div id="swarovski" class="card">
+						<h3>Swarovski</h3>
+
+						<p>Selected brands (type — Lead content)<br>
+							Swarovski — 32%<br>
+							Austrian Riedel crystal — 24%<br>
+							Irish Waterford crystal — 32%<br>
+							French Baccarat crystal — 34%</p>
+
+						<p><a href="#top">Back to top</a><strong><a name="swarovski" id="swarovski"></a></strong></p>
+						{% endif %}
+
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						{% if session.get('language') == 'nl' %}
+						<p><strong>Swarovski</strong></p>
+						<p>Daniel Swarovski was een Oostenrijks opticus die in 1895 te Wattens nabij de stad Schwaz in
+							Tirol
+							(23 km oostelijk van Innsbruck) een bedrijf in optische elementen en slijpmiddelen had
+							opgericht.</p>
+						<p>Zijn onderzoeksafdeling was op zoek naar glas met een hoge brekingsindex voor toepassing in
+							de
+							optiek en onderzocht daartoe glazen met hoog gehalte aan zware metalen zoals lood en zilver.
+							Voorwerpen van dit Swarovski-kristal bleken als relatie-geschenk zeer in trek en daaruit was
+							de
+							gedachte geboren om siervoorwerpen te gaan vervaardigen. Dit idee bleek bijzonder succesvol.
+							Swarovski-kristal veroverde in rap tempo de gehele wereld en deze tak van het bedrijf
+							overvleugelde spoedig de vervaardiging van optiek en slijpmiddelen.</p>
+						<p><a href="#top">Terug naar boven</a><strong><a name="lapis"></a></strong></p>
+						<hr>
+						<p><strong>Lapis lazuli</strong></p>
+						<p>Lapis lazuli is een halfedelsteen. De naam komt van het Latijnse woord lapis dat steen
+							betekent,
+							en het Arabische azul dat blauw betekent.</p>
+						<p><em>Eigenschappen</em></p>
+						<p>Lapis lazuli is een opake halfedelsteen, en heeft een prachtige diepblauwe kleur. Er zijn
+							vaak
+							insluitingen van pyriet die op "gouden glitters" lijken. Lapis lazuli bestaat uit het
+							mineraal
+							lazuriet en is voor een edelsteen niet bijzonder hard. Op de schaal van Mohs is de hardheid
+							5,5,
+							wat betekent dat de steen gemakkelijk door hardere edelstenen gekrast kan worden. Het is
+							daarom
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						<p>De beste kwaliteit lapis wordt in Afghanistan gevonden, maar er zijn ook vindplaatsen verder
+							noordelijk in Centraal-Azië en China.</p>
+						<p><em>Geschiedenis</em></p>
+						<p>Lapis lazuli was al sinds de oudheid bekend. Er werd in de stad Ur al in 4000 v. Chr. in
+							gehandeld. Het was een van de handelsproducten van de handel tussen Sumer, Dilmun en
+							Meluhha.
+							Het was ook in het oude Egypte zeer geliefd. Het werd bijvoorbeeld gebruikt voor het
+							dodenmasker
+							van Toetanchamon. Er was in het hele Midden-Oosten zo veel vraag naar dat er al in de 13e
+							eeuw
+							v. Chr. imitaties vervaardigd werden. Uit de stad Sidon zijn bijvoorbeeld rolzegels bekend
+							van
+							koning Annipi en zijn vader Adummu die met behulp van kobalt-zouten een donkerblauwe kleur
+							gegeven zijn. Men gebruikte lapis lazuli ook in gemalen vorm als een blauwe kleurstof
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						<p><a href="#top">Terug naar boven</a><strong><a name="karaat" id="karaat"></a></strong></p>
+						{% else %}
+						<p><strong>Swarovski</strong></p>
+						<p>Daniel Swarovski was an Austrian optician who, in 1895, founded a company in Wattens near the
+							town of Schwaz in Tyrol (23 km east of Innsbruck) that specialized in optical elements and
+							abrasives.</p>
+						<p>His research department was searching for glass with a high refractive index for use in
+							optics
+							and investigated glasses with a high content of heavy metals such as lead and silver.
+							Objects
+							made from this Swarovski crystal turned out to be highly popular as corporate gifts, which
+							sparked the idea to begin producing decorative items. This idea proved to be incredibly
+							successful. Swarovski crystal quickly gained worldwide popularity, and this branch of the
+							company soon overshadowed the production of optics and abrasives.</p>
+						<p><a href="#top">Back to top</a><strong><a name="lapis"></a></strong></p>
+						<hr>
+						<p><strong>Lapis lazuli</strong></p>
+						<p>Lapis lazuli is a semi-precious stone. The name comes from the Latin word <em>lapis</em>
+							meaning
+							stone, and the Arabic <em>azul</em> meaning blue.</p>
+						<p><em>Properties</em></p>
+						<p>Lapis lazuli is an opaque semi-precious stone with a stunning deep blue color. It often
+							contains
+							inclusions of pyrite that resemble “golden glitter.” Lapis lazuli consists of the mineral
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						5.5, meaning it can easily be scratched by harder stones. For this reason, it’s not advisable to
+					</div>
+
+					<div id="karaat" class="card">
+						<h3>{% if session.get('language') == 'nl' %}Karaat{% else %}Karat{% endif %}</h3>
+						Central Asia and China.</p>
+						<p><em>History</em></p>
+						<p>Lapis lazuli has been known since ancient times. It was already traded in the city of Ur
+							around
+							4000 BCE. It was one of the commodities traded between Sumer, Dilmun, and Meluhha. It was
+							also
+							highly prized in ancient Egypt. For example, it was used in the death mask of Tutankhamun.
+							There
+							was such high demand throughout the Middle East that imitations were already being produced
+							as
+							early as the 13th century BCE. From the city of Sidon, cylinder seals are known from King
+							Annipi
+							and his father Adummu that were colored dark blue using cobalt salts. Lapis lazuli was also
+							ground into a blue pigment (ultramarine), which was highly valued in Renaissance painting.
+						</p>
+						<p><a href="#top">Back to top</a><strong><a name="karaat" id="karaat"></a></strong></p>
+						{% endif %}
+
+						<hr>
+						{% if session.get('language') == 'nl' %}
+						<p><strong>Karaat</strong><br>
+							(van Wikipedia, de vrije encyclopedie)</p>
+						<p class="back-top"><a href="#top">Terug naar boven</a></p>
+						<p><em>Karaat als Massa</em><br>
+							De karaat is een eenheid voor massa, die gebruikt wordt voor edelstenen. Het woord is
+							afkomstig
+							van het Griekse woord keration (vrucht van de johannesbroodboom) dat via het Arabisch en
+							Italiaans in het Nederlands kwam. In het verleden hadden verschillende landen hun eigen
+							karaat,
+							die ongeveer overeenkwam met het gewicht van een johannesbroodboomzaadje, die gebruikt
+							werden op
+							precisieweegschalen vanwege hun constant gewicht. In 1907 werd de metrische karaat echter
+							vastgesteld op 200 milligram.</p>
+						<p><em>Karaat als Gehalte</em><br>
+							De karaat is ook een eenheid waarin het gehalte aan edelmetalen zoals goud in legeringen
+							wordt
+							aangeduid. Een karaat is dan een 24e deel zuiver edelmetaal voor een hoeveelheid legering.
+							24
+							karaat is dus zuiver goud, 12 karaat 50% zuiver goud, enzovoort. 1 karaat komt dus overeen
+							met
+							4,16667 procent.</p>
+						<p><a href="#top">Terug naar boven</a></p>
+						{% else %}
+						<p><strong>Karat</strong><br>
+						<p class="back-top"><a href="#top">Back to top</a></p>
+						<p>The term “karat” can have two meanings.</p>
+					</div>
+
+				</div>
+		</div>
+
+		<p><em>Karat as Purity</em><br>
+			Karat is also a unit used to express the purity of precious metals such as gold in alloys. One
+			karat represents 1/24th of pure precious metal in a given amount of alloy. So 24 karat is pure
+			gold, 12 karat is 50% pure gold, and so on. Thus, one karat equals 4.16667 percent.</p>
+		<p><a href="#top">Back to top</a></p>
+		{% endif %}
+
+	</div>
+	</main>
+
+</body>
+<!-- InstanceEnd -->
+
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if session.get('language') == 'nl' %}Accountinstellingen{% else %}Account Settings{% endif %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+    
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+    
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+    
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+    
+        label {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #495057;
+        }
+    
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            padding: 0.75rem;
+            margin-top: 0.25rem;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: #fefefe;
+        }
+    
+        input[type="submit"],
+        .logout-btn {
+            margin-top: 1.5rem;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+    
+        input[type="submit"]:hover,
+        .logout-btn:hover {
+            background-color: #0056b3;
+        }
+    
+        .logout-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+    
+        .flash-message {
+            text-align: center;
+            margin-top: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+    
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <h2>{% if session.get('language') == 'nl' %}Accountinstellingen{% else %}Account Settings{% endif %}</h2>
+        <form method="POST">
+            <label for="first_name">
+                {% if session.get('language') == 'nl' %}Voornaam:{% else %}First Name:{% endif %}
+            </label>
+            <input type="text" name="first_name"
+                placeholder="{% if session.get('language') == 'nl' %}Voornaam{% else %}First Name{% endif %}"
+                required
+                title="{% if session.get('language') == 'nl' %}Voer je voornaam in{% else %}Please enter your first name{% endif %}"
+                value="{{ user.first_name | default('') }}" />
+
+            <label for="last_name">
+                {% if session.get('language') == 'nl' %}Achternaam:{% else %}Last Name:{% endif %}
+            </label>
+            <input type="text" name="last_name"
+                placeholder="{% if session.get('language') == 'nl' %}Achternaam{% else %}Last Name{% endif %}"
+                required
+                title="{% if session.get('language') == 'nl' %}Voer je achternaam in{% else %}Please enter your last name{% endif %}"
+                value="{{ user.last_name | default('') }}" />
+
+            <label for="email">Email:</label>
+            <input type="email" name="email"
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                placeholder="example@email.com"
+                required
+                title="{% if session.get('language') == 'nl' %}Voer een geldig e-mailadres in (bijv. voorbeeld@email.com){% else %}Please enter a valid email address (e.g., example@email.com){% endif %}"
+                value="{{ user.email | default('') }}" />
+
+            <label for="phone">
+                {% if session.get('language') == 'nl' %}Telefoonnummer:{% else %}Phone Number:{% endif %}
+            </label>
+            <input type="tel" name="phone" pattern="^06\d{8}$"
+                placeholder="0612345678" required
+                title="{% if session.get('language') == 'nl' %}Telefoonnummer moet het formaat 0612345678 hebben{% else %}Phone number must be in the format: 0612345678{% endif %}"
+                maxlength="10"
+                value="{{ user.phone | default('') }}" />
+
+            <label for="address">
+                {% if session.get('language') == 'nl' %}Straatnaam:{% else %}Street Name:{% endif %}
+            </label>
+            <input type="text" name="address"
+                placeholder="{% if session.get('language') == 'nl' %}Straatnaam{% else %}Street Name{% endif %}"
+                value="{{ user.street | default('') }}" />
+
+            <label for="house_number">
+                {% if session.get('language') == 'nl' %}Huisnummer:{% else %}House Number:{% endif %}
+            </label>
+            <input type="text" name="house_number"
+                placeholder="{% if session.get('language') == 'nl' %}Huisnummer{% else %}House Number{% endif %}"
+                value="{{ user.house_number | default('') }}" />
+
+            <label for="postalcode">
+                {% if session.get('language') == 'nl' %}Postcode:{% else %}Postal Code:{% endif %}
+            </label>
+            <input type="text" name="postalcode"
+                placeholder="{% if session.get('language') == 'nl' %}Postcode{% else %}Postal Code{% endif %}"
+                value="{{ user.postalcode | default('') }}">
+
+            <input type="submit"
+                value="{% if session.get('language') == 'nl' %}Wijzigingen opslaan{% else %}Save Changes{% endif %}">
+        </form>
+
+        <form action="{{ url_for('logout') }}" method="GET">
+            <button class="logout-btn">
+                {% if session.get('language') == 'nl' %}Uitloggen{% else %}Logout{% endif %}
+            </button>
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-message">
+        {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+</body>
+
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product bewerken</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            padding: 8px 12px;
+            background-color: #f0f0f0;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background-color: #e0e0e0;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ECFBE3;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            color: #333;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #DDF7CE;
+            box-shadow: 0 0 0 3px rgba(221, 247, 206, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        button[type="submit"] {
+            flex: 1;
+            padding: 12px 24px;
+            background-color: #2d7a3d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #205a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(45, 122, 61, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                margin: 20px auto;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="admin-container">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Terug naar dashboard</a>
+
+        <div class="page-header">
+            <h1>Bewerk product</h1>
+            <p>{{ product.product_name }}</p>
+        </div>
+
+        <div class="form-card">
+            <form method="post">
+
+                <!-- Basis Informatie -->
+                <div class="form-section">
+                    <h2 class="section-title">Basis Informatie</h2>
+
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="name">Productnaam</label>
+                            <input type="text" id="name" name="name" value="{{ product.product_name }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Type</label>
+                            <select id="type" name="type" required>
+                                <option value="armband" {% if product.type=='armband' %}selected{% endif %}>Armband
+                                </option>
+                                <option value="ketting" {% if product.type=='ketting' %}selected{% endif %}>Ketting
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="price">Prijs (€)</label>
+                            <input type="number" id="price" name="price" step="0.01" value="{{ product.price }}"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="qty">Voorraad</label>
+                            <input type="number" id="qty" name="qty" value="{{ product.qty }}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Product Details</h2>
+
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="kleur">Kleur</label>
+                            <input type="text" id="kleur" name="kleur" value="{{ product.kleur }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lengte">Lengte</label>
+                            <input type="text" id="lengte" name="lengte" value="{{ product.lengte }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gewicht">Gewicht</label>
+                        <input type="text" id="gewicht" name="gewicht" value="{{ product.gewicht }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grootte_kraal">Grootte kraal</label>
+                        <input type="text" id="grootte_kraal" name="grootte_kraal" value="{{ product.grootte_kraal }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="material">Materiaal</label>
+                        <textarea id="material" name="material">{{ product.material }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="over">Over het product</label>
+                        <textarea id="over" name="over">{{ product.about }}</textarea>
+                    </div>
+                </div>
+
+                <!-- Vertalingen -->
+                <div class="form-section">
+                    <h2 class="section-title">Vertalingen (Engels)</h2>
+
+                    <div class="form-group">
+                        <label for="about_en">Productbeschrijving (Engels)</label>
+                        <textarea id="about_en" name="about_en">{{product.about_en}}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kleur_en">Kleur (Engels)</label>
+                        <textarea id="kleur_en" name="kleur_en">{{product.kleur_en}}</textarea>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="form-section">
+                    <h2 class="section-title">Status</h2>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="sold" name="sold" value="1" {% if product.sold %}checked{% endif %}>
+                        <label for="sold">Dit product is verkocht</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">💾 Wijzigingen opslaan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

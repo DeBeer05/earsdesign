@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Voorraad - EARS Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #2d7a3d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #205a2d;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ECFBE3;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .status-sold {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🛒 Shop Voorraad</h1>
+            <p>Beheer beschikbare prints in de winkel</p>
+        </div>
+
+        <div class="action-bar">
+            <a href="{{ url_for('stl_viewer') }}" class="btn btn-primary">← Terug naar Modellen</a>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">Beschikbare Prints</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Naam</th>
+                        <th>Kleur</th>
+                        <th>Prijs</th>
+                        <th>Status</th>
+                        <th>Actie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if items %}
+                    {% for item in items %}
+                    <tr>
+                        <td {% if item.sold %}class="status-sold" {% endif %}>{{ item.name }}</td>
+                        <td>{{ item.color }}</td>
+                        <td><strong>€{{ '%.2f'|format(item.price|float) }}</strong></td>
+                        <td>
+                            {% if item.sold %}
+                            <span style="color: #dc3545; font-weight: 600;">✓ Verkocht</span>
+                            {% else %}
+                            <span style="color: #28a745; font-weight: 600;">● Beschikbaar</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not item.sold %}
+                            <form action="{{ url_for('mark_sold', id=item.id) }}" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Markeer als verkocht?');">Markeer Verkocht</button>
+                            </form>
+                            {% else %}
+                            <em style="color: #999;">-</em>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                            Geen items in de shop. Voeg prints toe vanuit de 3D modellen pagina.
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

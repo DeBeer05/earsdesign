@@ -1,0 +1,249 @@
+<!DOCTYPE HTML>
+<html lang="{{ session.get('language', 'en') }}">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>EARS Design | Links</title>
+  <link rel="shortcut icon" href="../images/ears.ico">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+      min-height: 100vh;
+      line-height: 1.7;
+      color: #1a1a1a;
+    }
+
+    .main-content {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .wrapper {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(45, 122, 61, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(45, 122, 61, 0.1);
+    }
+
+    .wrapper h2 {
+      font-size: 32px;
+      color: #2d7a3d;
+      margin-bottom: 28px;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #2d7a3d, #1e5a2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .link-section {
+      margin-bottom: 32px;
+    }
+
+    .link-section strong {
+      display: block;
+      color: #2d7a3d;
+      font-size: 20px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .link-item {
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(45, 122, 61, 0.05) 0%, rgba(45, 122, 61, 0.02) 100%);
+      border-radius: 12px;
+      border-left: 4px solid #2d7a3d;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .link-item:hover {
+      transform: translateX(6px);
+      box-shadow: 0 4px 12px rgba(45, 122, 61, 0.15);
+    }
+
+    .link-item a {
+      color: #2d7a3d;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .link-item a:hover {
+      color: #1e5a2d;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .wrapper {
+        padding: 24px;
+      }
+
+      .link-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .language-switcher {
+        top: 9.5%;
+        right: 5px;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include 'header.html' %}
+
+  <div class="main-content">
+    {% include 'info/sidebar.html' %}
+
+
+
+    <div class="wrapper">
+      <h2>{% if session.get('language') == 'nl' %}Handige Links{% else %}Useful Links{% endif %}</h2>
+
+      <!-- Directory Pages Section -->
+      <div class="link-section">
+        <strong>{% if session.get('language') == 'nl' %}Verzamel pagina's{% else %}Directory Pages{% endif %}</strong>
+
+        <div class="link-item">
+          <span>Sieraden startkabel</span>
+          <a href="http://sieraden.startkabel.nl" target="_blank">sieraden.startkabel.nl →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Rubrieken.com</span>
+          <a href="http://sieraden.rubrieken.com" target="_blank">sieraden.rubrieken.com →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Sieraden ikwilhet</span>
+          <a href="http://sieraden.ikwilhet.nu" target="_blank">sieraden.ikwilhet.nu →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Shopwereld.nl Sieraden</span>
+          <a href="http://www.shopwereld.nl/sectie/31_sieraden.html" target="_blank">shopwereld.nl/sieraden →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Webguide sieraden</span>
+          <a href="http://www.webguide.be/sieraden.asp" target="_blank">webguide.be/sieraden →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Link Yellow Pages</span>
+          <a href="http://www.link-yellow-pages.com/" target="_blank">link-yellow-pages.com →</a>
+        </div>
+      </div>
+
+      <!-- Beading Sites Section -->
+      <div class="link-section">
+        <strong>{% if session.get('language') == 'nl' %}Krales websites{% else %}Beading Sites{% endif %}</strong>
+
+        <div class="link-item">
+          <span>Bead brothers</span>
+          <a href="http://www.beadbrothers.nl" target="_blank">beadbrothers.nl →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Jewelex</span>
+          <a href="http://www.jewelex.com" target="_blank">jewelex.com →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Stunninggemstones.com</span>
+          <a href="http://www.stunninggemstones.com" target="_blank">stunninggemstones.com →</a>
+        </div>
+
+        <div class="link-item">
+          <span>Zeelver</span>
+          <a href="http://www.zeelver.com" target="_blank">zeelver.com →</a>
+        </div>
+      </div>
+
+      <!-- Jewelry Sites Section -->
+      <div class="link-section">
+        <strong>{% if session.get('language') == 'nl' %}Sieradensites{% else %}Jewelry Sites{% endif %}</strong>
+
+        <div class="link-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+          <span>
+            {% if session.get('language') == 'nl' %}
+            Toe aan een nieuw sieraad, of op zoek naar een leuk cadeau?
+            {% else %}
+            Looking for new jewelry or a great gift idea?
+            {% endif %}
+          </span>
+          <a href="http://www.hannibalcreaties.nl" target="_blank">
+            {% if session.get('language') == 'nl' %}
+            Neem eens een kijkje op hannibalcreaties.nl →
+            {% else %}
+            Take a look at hannibalcreaties.nl →
+            {% endif %}
+          </a>
+        </div>
+      </div>
+
+      <!-- Other Section -->
+      <div class="link-section">
+        <strong>{% if session.get('language') == 'nl' %}Anders{% else %}Other{% endif %}</strong>
+
+        <div class="link-item">
+          <span>Hyves</span>
+          <a href="http://www.hyves.nl" target="_blank">hyves.nl →</a>
+        </div>
+
+        <div class="link-item">
+          <span>
+            {% if session.get('language') == 'nl' %}
+            Mamamya op Hyves
+            {% else %}
+            Mamamya on Hyves
+            {% endif %}
+          </span>
+          <a href="http://mamamya.hyves.nl/" target="_blank">mamamya.hyves.nl →</a>
+        </div>
+
+        <div class="link-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+          <span>
+            {% if session.get('language') == 'nl' %}
+            Romke's Techniek - Alarmsystemen, Camerasystemen, Toegangcontrole, Telefonie
+            {% else %}
+            Romke's Techniek - Alarm Systems, Camera Systems, Access Control, Telephony
+            {% endif %}
+          </span>
+          <a href="http://www.romkes-techniek.nl" target="_blank">romkes-techniek.nl →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% if session.get('language') == 'nl' %}Winkelwagen{% else %}Cart{% endif %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .cart-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .cart-items {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .cart-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+
+        .product-item:hover {
+            background-color: #fafafa;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d7a3d;
+        }
+
+        .cart-summary {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .summary-row.total {
+            padding-top: 12px;
+            border-top: 2px solid #ECFBE3;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2d7a3d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h2 {
+            font-size: 24px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #2d7a3d;
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            background-color: #205a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(45, 122, 61, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .continue-shopping {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .continue-shopping a {
+            color: #2d7a3d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .continue-shopping a:hover {
+            color: #205a2d;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                margin: 20px auto;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .product-item {
+                padding: 12px 16px;
+            }
+
+            .product-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="cart-container">
+        <div class="page-header">
+            <h1>
+                {% if session.get('language') == 'nl' %}
+                🛒 Winkelwagen
+                {% else %}
+                🛒 Shopping Cart
+                {% endif %}
+            </h1>
+        </div>
+
+        {% if products %}
+        <div class="cart-items">
+            <div class="cart-header">
+                {% if session.get('language') == 'nl' %}
+                Producten ({{ products|length }})
+                {% else %}
+                Items ({{ products|length }})
+                {% endif %}
+            </div>
+
+            {% for product in products %}
+            <div class="product-item">
+                {% if product.image_path %}
+                <img src="{{ url_for('static', filename='images/' ~ product.image_path) }}"
+                    alt="{{ product.product_name }}" class="product-image">
+                {% else %}
+                <div class="product-image"
+                    style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999;">
+                    📦</div>
+                {% endif %}
+                <div class="product-details">
+                    <div class="product-name">{{ product.product_name }}</div>
+
+                    <div class="product-price">€{{ '%.2f'|format(product.price)|replace('.', ',') }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>
+                    {% if session.get('language') == 'nl' %}
+                    Subtotaal:
+                    {% else %}
+                    Subtotal:
+                    {% endif %}
+                </span>
+                <span>€{{ "%.2f"|format(products|map(attribute='price')|sum) }}</span>
+            </div>
+            <div class="summary-row total">
+                <span>
+                    {% if session.get('language') == 'nl' %}
+                    Totaal:
+                    {% else %}
+                    Total:
+                    {% endif %}
+                </span>
+                <span>€{{ "%.2f"|format(products|map(attribute='price')|sum) }}</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            {% if not session.get('username') %}
+            <div
+                style="background: #f0f8ff; border: 1px solid #dde7f0; padding: 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; color: #555;">
+                {% if session.get('language') == 'nl' %}
+                💡 <strong>Tip:</strong> <a href="{{ url_for('login') }}"
+                    style="color: #2d7a3d; font-weight: 600; text-decoration: none;">Log in</a> of <a
+                    href="{{ url_for('register') }}"
+                    style="color: #2d7a3d; font-weight: 600; text-decoration: none;">maak een account aan</a> om je
+                winkelwagen op te slaan en sneller af te rekenen.
+                {% else %}
+                💡 <strong>Tip:</strong> <a href="{{ url_for('login') }}"
+                    style="color: #2d7a3d; font-weight: 600; text-decoration: none;">Log in</a> or <a
+                    href="{{ url_for('register') }}"
+                    style="color: #2d7a3d; font-weight: 600; text-decoration: none;">create an account</a> to save your
+                cart and checkout faster next time.
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('checkout') }}" method="GET" style="flex: 1;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    {% if session.get('language') == 'nl' %}
+                    ✓ Afrekenen
+                    {% else %}
+                    ✓ Checkout
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+
+        <div class="continue-shopping">
+            <a href="{{ url_for('producten') }}">
+                {% if session.get('language') == 'nl' %}
+                ← Doorgaan met winkelen
+                {% else %}
+                ← Continue Shopping
+                {% endif %}
+            </a>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">🛒</div>
+            <h2>
+                {% if session.get('language') == 'nl' %}
+                Je winkelwagen is leeg
+                {% else %}
+                Your cart is empty
+                {% endif %}
+            </h2>
+            <p>
+                {% if session.get('language') == 'nl' %}
+                Voeg producten toe om je winkelwagen in te vullen
+                {% else %}
+                Add items to get started
+                {% endif %}
+            </p>
+            <a href="{{ url_for('producten') }}" class="btn btn-primary">
+                {% if session.get('language') == 'nl' %}
+                🛍️ Ga naar producten
+                {% else %}
+                🛍️ Browse Products
+                {% endif %}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

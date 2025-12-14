@@ -1,0 +1,315 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+    }
+
+    header {
+        background-color: #DDF7CE;
+        color: #333;
+        padding: 10px 20px;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .banner {
+        flex: 1;
+        text-align: center;
+    }
+
+    .banner img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .menu-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        position: relative;
+        margin-left: 10px;
+        z-index: 2;
+    }
+
+    .menu-icon {
+        width: 25px;
+        height: 3px;
+        background-color: #333;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: #333;
+        position: absolute;
+        transition: transform 0.3s ease;
+    }
+
+    .menu-icon::before {
+        top: -8px;
+    }
+
+    .menu-icon::after {
+        top: 8px;
+    }
+
+    .menu-toggle.open .menu-icon {
+        transform: rotate(-45deg);
+    }
+
+    .menu-toggle.open .menu-icon::before {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    .menu-toggle.open .menu-icon::after {
+        transform: translateY(0) rotate(-45deg);
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        height: 100vh;
+        background-color: #DDF7CE;
+        width: 250px;
+        transition: right 0.3s ease;
+        z-index: 1;
+    }
+
+    .navbar.open {
+        right: 0;
+        padding-top: 100px;
+    }
+
+    .nav-links {
+        list-style-type: none;
+        padding: 20px 0;
+        margin: 0;
+        text-align: left;
+        color: #333;
+    }
+
+    .nav-links li {
+        margin-bottom: 10px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #000000;
+        font-size: 18px;
+        transition: color 0.3s ease;
+        padding: 5px 20px;
+        display: block;
+    }
+
+    .nav-links a:hover {
+        color: #ccc;
+    }
+
+    .centered-buttons {
+        text-align: center;
+        margin: 3px 0;
+    }
+
+    .btn {
+        color: #000;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin: 0 10px;
+    }
+
+    .btn:hover {
+        background-color: #DDF7CE;
+    }
+
+    .centered-image {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    article {
+        padding: 1%;
+    }
+
+    .language-switcher {
+        position: absolute;
+        top: 21%;
+        right: 15px;
+    }
+
+    .language-link {
+        font-size: small;
+    }
+
+    @media (max-width: 768px) {
+        .language-switcher {
+            top: 9.5%;
+            right: 5px;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<body>
+    <header>
+        <div class="banner">
+            <a href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='images/banner003.gif') }}" alt="Banner">
+            </a>
+        </div>
+        <!-- Menu Toggle Button -->
+        <button class="menu-toggle">
+            <div class="menu-icon"></div>
+        </button>
+    </header>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="{{ url_for('set_language', lang='nl') }}"
+            class="{{ 'active' if session.get('language') == 'nl' else '' }}">Nederlands</a> |
+        <a href="{{ url_for('set_language', lang='en') }}"
+            class="{{ 'active' if session.get('language') == 'en' else '' }}">English</a>
+    </div>
+
+    <div class="centered-buttons">
+        <a href="{{ url_for('producten') }}" class="btn">
+            {% if session.get('language') == 'nl' %}
+            Producten
+            {% else %}
+            Products
+            {% endif %}
+        </a>
+        {% if session.get('username') %}
+
+        <a href="{{ url_for('account_orders') }}">
+            {% if session.get('language') == 'nl' %}
+            Mijn bestellingen
+            {% else %}
+            My orders
+            {% endif %}
+        </a>
+
+        {% endif %}
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <!-- Menu items -->
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Home
+                        {% else %}
+                        Home
+                        {% endif %}
+                    </a></li>
+                <li><a href="{{ url_for('producten') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Producten
+                        {% else %}
+                        Products
+                        {% endif %}
+                    </a></li>
+                <li><a href="{{ url_for('info') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Info
+                        {% else %}
+                        Info
+                        {% endif %}
+                    </a></li>
+                <li><a href="{{ url_for('sold') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Verkocht
+                        {% else %}
+                        Sold
+                        {% endif %}
+                    </a></li>
+                <li><a href="{{ url_for('view_cart') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Winkelwagen
+                        {% else %}
+                        Cart
+                        {% endif %}
+                    </a></li>
+                {% if session.get('role') == 'printer' %}
+                <li><a href="{{ url_for('stl_viewer') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Print Organizer
+                        {% else %}
+                        Print Organizer
+                        {% endif %}
+                    </a>
+                </li>
+                <li><a href="{{ url_for('diaryIndex') }}">
+                        {% if session.get('language') == 'nl' %}
+                        dagboek
+                        {% else %}
+                        diary
+                        {% endif %}
+                    </a>
+                </li>
+                {% elif session.get('role') == 'maintainer' %}
+                <li><a href="{{ url_for('admin_dashboard') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Admin
+                        {% else %}
+                        Admin
+                        {% endif %}
+                    </a></li>
+                {% endif %}
+                {% if session.get('username') %}
+                <li>
+                    <a href="{{ url_for('account_orders') }}">
+                        {% if session.get('language') == 'nl' %}
+                        Mijn bestellingen
+                        {% else %}
+                        My orders
+                        {% endif %}
+                    </a>
+                </li>
+                {% endif %}
+                <li>
+                    <a href="{{ url_for('account_settings') if session.get('username') else url_for('login') }}"
+                        style="display: flex; align-items: center; text-decoration: none; color: black;">
+                        <img src="{{ url_for('static', filename='images/profile-icon.png') }}" alt="Profile"
+                            style="width: 32px; height: 32px; border-radius: 50%; margin-right: 10px;">
+                        {% if session.get('username') %}
+                        <span>{{ session['username'] }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navbar = document.querySelector('.navbar');
+
+            menuToggle.addEventListener('click', function () {
+                navbar.classList.toggle('open');
+                menuToggle.classList.toggle('open');
+            });
+        });
+    </script>
+</body>

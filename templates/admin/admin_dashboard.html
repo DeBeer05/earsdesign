@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Productbeheer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 16px;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #2d7a3d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #205a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(45, 122, 61, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ECFBE3;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .product-image {
+            height: 60px;
+            width: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background-color: #d4f4dd;
+            color: #1f5a2d;
+        }
+
+        .status-sold {
+            background-color: #ffe0e0;
+            color: #8b3a3a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit {
+            padding: 6px 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                margin: 20px auto;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+
+            .product-image {
+                height: 50px;
+                width: 50px;
+            }
+        }
+
+        .dynamic-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            animation: slideDown 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-section {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-section:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        .btn.active {
+            background-color: #1f5a2d !important;
+            box-shadow: 0 4px 12px rgba(45, 122, 61, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="admin-container">
+        {% block content %}
+        <div class="page-header">
+            <h1>Admin Dashboard</h1>
+        </div>
+
+        <div class="action-bar">
+            <button onclick="loadSection('add_product')" class="btn btn-primary">➕ Nieuw Product</button>
+            <button onclick="loadSection('users')" class="btn btn-secondary">👥 Gebruikersbeheer</button>
+            <button onclick="loadSection('orders')" class="btn btn-secondary">📦 Bestellingen</button>
+            <button onclick="loadSection('analytics')" class="btn btn-secondary">📊 Analytics</button>
+        </div>
+
+        <div id="dynamicContent" style="display: none;"></div>
+
+        <div class="table-card">
+            <div class="table-header">Productbeheer</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Afbeelding</th>
+                        <th>Productnaam</th>
+                        <th>Prijs</th>
+                        <th>Voorraad</th>
+                        <th>Status</th>
+                        <th>Acties</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if products %}
+                    {% for product in products %}
+                    <tr>
+                        <td>
+                            {% if product.image_path %}
+                            <img src="{{ url_for('static', filename='images/' + product.image_path) }}"
+                                alt="{{ product.product_name }}" class="product-image">
+                            {% else %}
+                            <div
+                                style="width: 60px; height: 60px; background: #f0f0f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px;">
+                                Geen</div>
+                            {% endif %}
+                        </td>
+                        <td>{{ product.product_name }}</td>
+                        <td><strong>€{{ product.price }}</strong></td>
+                        <td>{{ product.qty }}</td>
+                        <td>
+                            {% if product.sold %}
+                            <span class="status-badge status-sold">Verkocht</span>
+                            {% else %}
+                            <span class="status-badge status-available">Beschikbaar</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{{ url_for('edit_product', product_id=product.id) }}" class="btn-edit">✏️
+                                    Bewerk</a>
+                                <form method="POST" action="{{ url_for('delete_product', product_id=product.id) }}"
+                                    style="display:inline; margin-left: 4px;"
+                                    onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                                    <button type="submit" class="btn-edit" style="background-color:#d9534f;">🗑️
+                                        Verwijder</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="no-data">
+                            <p>Geen producten gevonden</p>
+                            <p style="margin-top: 8px; font-size: 14px;"><a href="{{ url_for('add_product') }}"
+                                    style="color: #2d7a3d; text-decoration: none; font-weight: 600;">Voeg je eerste
+                                    product toe →</a></p>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+        {% endblock %}
+    </div>
+
+    <script>
+        let currentSection = null;
+
+        function loadSection(section) {
+            const contentDiv = document.getElementById('dynamicContent');
+            const buttons = document.querySelectorAll('.action-bar .btn-secondary');
+
+            // If clicking the same section, close it
+            if (currentSection === section) {
+                closeSection();
+                return;
+            }
+
+            currentSection = section;
+
+            // Update button states
+            const allButtons = document.querySelectorAll('.action-bar button');
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show loading state
+            contentDiv.style.display = 'block';
+            contentDiv.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #2d7a3d; border-radius: 50%; animation: spin 1s linear infinite;"></div></div><style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>';
+
+            // Fetch content
+            fetch(`/admin/${section}_content`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Failed to load content');
+                    return response.text();
+                })
+                .then(html => {
+                    contentDiv.innerHTML = `
+                        <button onclick="closeSection()" class="close-section">×</button>
+                        ${html}
+                    `;
+
+                    // Attach form handlers for dynamically loaded content
+                    const forms = contentDiv.querySelectorAll('form');
+                    forms.forEach(form => {
+                        form.addEventListener('submit', function (e) {
+                            // Allow forms to submit normally to their action URLs
+                            // The page will reload and handle the result
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading section:', error);
+                    contentDiv.innerHTML = '<div style="text-align: center; padding: 40px; color: #d9534f;">❌ Fout bij laden van content</div>';
+                });
+        }
+
+        function closeSection() {
+            const contentDiv = document.getElementById('dynamicContent');
+            contentDiv.style.display = 'none';
+            contentDiv.innerHTML = '';
+            currentSection = null;
+
+            // Remove active state from all buttons
+            const allButtons = document.querySelectorAll('.action-bar button');
+            allButtons.forEach(btn => btn.classList.remove('active'));
+        }
+    </script>
+</body>
+
+</html>

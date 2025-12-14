@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entry - {{ date.conv_date.strftime('%d-%m-%y') }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <body class="bg-light">
+        <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="/">STL Organizer</a>
+                <ul class="navbar-nav ms-auto d-flex flex-row flex-wrap">
+                    <li class="nav-item px-2"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('stl_viewer') }}">3D Models</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('upload') }}">Upload</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('filament_manager') }}">Filament</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('shop') }}">Shop</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('calc_price') }}">Calculate Price</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('diaryIndex') }}">dagboek</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('archive') }}">Archive</a></li>
+                </ul>
+            </div>
+        </nav>
+    <h1>Entry for {{ date.conv_date.strftime('%d-%m-%y') }}</h1>
+
+    <h3>Conversation</h3>
+    <ul class="list-group mb-4">
+        {% for c in convos %}
+            <li class="list-group-item bg-light text-muted" style="white-space: pre-wrap;">{{ c.text }}</li>
+        {% else %}
+            <li class="list-group-item text-muted">No conversation added for this date.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" class="mb-4">
+        <textarea name="extra_info" class="form-control mb-2" placeholder="Add extra info..." required></textarea>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+
+    <h3>Existing Extra Info</h3>
+    <ul class="list-group">
+        {% for e in extras %}
+            <li class="list-group-item" style="white-space: pre-wrap;">{{ e.info }}</li>
+        {% else %}
+            <li class="list-group-item text-muted">No extra info yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('archive') }}" class="btn btn-link mt-4">← Back to Archive</a>
+</body>
+</html>

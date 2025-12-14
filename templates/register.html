@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EARS Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            padding: 10px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .container {
+            padding: 2%;
+            max-width: 400px;
+            margin: 50px auto;
+
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="submit"] {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 1rem;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Shared header -->
+    {% include 'header.html' %}
+
+    <div class="container">
+        <form method="POST">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="error">{{ messages[0] }}</div>
+            {% endif %}
+            {% endwith %}
+            <h2>Register</h2>
+            <input type="text" name="username" placeholder="Username" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <input type="submit" value="Register" />
+            <a href="{{ url_for('login') }}">Back to login</a>
+        </form>
+    </div>
+</body>
+
+</html>

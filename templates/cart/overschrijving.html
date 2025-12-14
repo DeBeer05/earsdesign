@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'nl') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% if session.get('language') == 'nl' %}Overschrijving{% else %}Bank Transfer{% endif %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .payment-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 8px;
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .form-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d7a3d;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2d7a3d;
+            box-shadow: 0 0 0 3px rgba(45, 122, 61, 0.1);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #999;
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: #dc3545;
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: #28a745;
+        }
+
+        .info-box {
+            background: #ECFBE3;
+            border-left: 4px solid #2d7a3d;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .info-box h4 {
+            color: #2d7a3d;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #2d7a3d;
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            background-color: #205a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(45, 122, 61, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #2d7a3d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #205a2d;
+            text-decoration: underline;
+        }
+
+        .order-summary {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+            border-top: 3px solid #DDF7CE;
+            margin-bottom: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            padding-top: 12px;
+            border-top: 2px solid #ECFBE3;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #2d7a3d;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                margin: 20px auto;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <div class="payment-container">
+        <div class="page-header">
+            <h1>🏦 {% if session.get('language') == 'nl' %}Overschrijving{% else %}Bank Transfer{% endif %}</h1>
+        </div>
+
+        {% if session.get('cart') %}
+        <div class="order-summary">
+            <div class="summary-row">
+                <span>{% if session.get('language') == 'nl' %}Aantal artikelen:{% else %}Items:{% endif %}</span>
+                <span>{{ session.get('cart')|length }}</span>
+            </div>
+            <div class="summary-total">
+                {% if session.get('language') == 'nl' %}
+                Totaal bedrag:
+                {% else %}
+                Total amount:
+                {% endif %}
+                <span id="total" style="color: #2d7a3d;">€0.00</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="form-card">
+            {% if session.get('language') == 'nl' %}
+
+            <div class="info-box">
+                <h4>💳 Betalingsinstructies</h4>
+                <p>Maak een overschrijving naar het onderstaande rekeningnummer. Vermeld je ordernummer in de
+                    omschrijving.</p>
+            </div>
+
+            <form method="POST">
+                <div class="form-section">
+                    <h3>📋 Persoonlijke Gegevens</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">Voornaam *</label>
+                            <input type="text" name="first_name" id="first_name" value="{{ user.first_name or '' }}"
+                                required autocomplete="given-name" aria-label="Voornaam">
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Achternaam *</label>
+                            <input type="text" name="last_name" id="last_name" value="{{ user.last_name or '' }}"
+                                required autocomplete="family-name" aria-label="Achternaam">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="email">Emailadres *</label>
+                            <input type="email" name="email" id="email" value="{{ user.email or '' }}" required
+                                autocomplete="email" aria-label="Emailadres">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="phone">Telefoonnummer *</label>
+                            <input type="tel" name="phone" id="phone" value="{{ user.phone or '' }}" required
+                                autocomplete="tel" aria-label="Telefoonnummer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📍 Verzendadres</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="street">Straat *</label>
+                            <input type="text" name="street" id="street" value="{{ user.street or '' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="house_number">Huisnummer *</label>
+                            <input type="text" name="house_number" id="house_number"
+                                value="{{ user.house_number or '' }}" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="postalcode">Postcode *</label>
+                            <input type="text" name="postalcode" id="postalcode" value="{{ user.postalcode or '' }}"
+                                required pattern="[0-9]{4}\s?[A-Z]{2}" placeholder="1234 AB" aria-label="Postcode">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">✓ Bevestig Betaling</button>
+                </div>
+            </form>
+
+            {% else %}
+
+            <div class="info-box">
+                <h4>💳 Payment Instructions</h4>
+                <p>Make a bank transfer to the account number below. Include your order number in the description.</p>
+            </div>
+
+            <form method="POST">
+                <div class="form-section">
+                    <h3>📋 Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name *</label>
+                            <input type="text" name="first_name" id="first_name" value="{{ user.first_name or '' }}"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name *</label>
+                            <input type="text" name="last_name" id="last_name" value="{{ user.last_name or '' }}"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" name="email" id="email" value="{{ user.email or '' }}" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="text" name="phone" id="phone" value="{{ user.phone or '' }}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📍 Shipping Address</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="street">Street *</label>
+                            <input type="text" name="street" id="street" value="{{ user.street or '' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="house_number">House Number *</label>
+                            <input type="text" name="house_number" id="house_number"
+                                value="{{ user.house_number or '' }}" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="postalcode">Postal Code *</label>
+                            <input type="text" name="postalcode" id="postalcode" value="{{ user.postalcode or '' }}"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">✓ Confirm Payment</button>
+                </div>
+            </form>
+
+            {% endif %}
+        </div>
+
+        <a href="{{ url_for('checkout') }}" class="back-link">
+            ← {% if session.get('language') == 'nl' %}Terug naar betaalmethoden{% else %}Back to Payment Methods{% endif
+            %}
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const totalPrice = parseFloat('{{ total_price or 0 }}');
+            const totalElement = document.getElementById('total');
+            if (totalElement) {
+                totalElement.textContent = '€' + totalPrice.toFixed(2).replace('.', ',');
+            }
+        });
+    </script>
+
+
+
+</html>

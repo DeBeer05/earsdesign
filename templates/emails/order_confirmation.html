@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d7a3d 0%, #1f5a2d 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .order-number {
+            background-color: #ECFBE3;
+            border-left: 4px solid #2d7a3d;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .order-number strong {
+            color: #2d7a3d;
+        }
+
+        .order-details {
+            margin: 20px 0;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .order-details th {
+            background-color: #f5f5f5;
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            border-bottom: 2px solid #DDF7CE;
+        }
+
+        .order-details td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .order-details tr:last-child td {
+            border-bottom: none;
+        }
+
+        .product-row td {
+            padding: 12px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #222;
+        }
+
+        .product-price {
+            color: #2d7a3d;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .summary-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #DDF7CE;
+            padding-top: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d7a3d;
+        }
+
+        .payment-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .payment-info strong {
+            color: #2d7a3d;
+        }
+
+        .footer {
+            background-color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #2d7a3d;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .cta-button:hover {
+            background-color: #205a2d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>✅ Bestelling Bevestigd</h1>
+            <p>EARS Design - Handgemaakte Sieraden</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                <p>Geachte,</p>
+                <p>Dank je wel voor je bestelling! We hebben je order ontvangen en gaan deze nu voorbereiden voor
+                    verzending.</p>
+            </div>
+
+            <div class="order-number">
+                <strong>Ordernummer:</strong> #{{ order_number }}
+            </div>
+
+            <h2 style="color: #2d7a3d; font-size: 18px; margin-top: 25px; margin-bottom: 15px;">Bestelgegevens:</h2>
+
+            <table class="order-details">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th style="text-align: right;">Prijs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="product-row">
+                        <td class="product-name">{{ item.name }}</td>
+                        <td class="product-price">{{ item.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="summary-section">
+                <div class="summary-row">
+                    <span>Subtotaal:</span>
+                    <span>€ {{ subtotal }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Verzending:</span>
+                    <span>Gratis</span>
+                </div>
+                <div class="summary-row total">
+                    <span>TOTAAL:</span>
+                    <span>€ {{ total }}</span>
+                </div>
+            </div>
+
+            <div class="payment-info">
+                <p><strong>Betalingsmethode:</strong> {{ payment_method }}</p>
+                <p><strong>Verzendadres:</strong><br>
+                    {{ address }}</p>
+                {% if payment_status %}
+                <p><strong>Betaalstatus:</strong> {{ payment_status }}</p>
+                {% endif %}
+            </div>
+
+            <p style="margin-top: 20px; color: #666;">
+                Je ontvangt een aparte email zodra je bestelling is verzonden. Je kunt dan het pakket volgen met het
+                gegeven trackingnummer.
+            </p>
+
+            <a href="{{ shop_url }}" class="cta-button">Bekijk meer producten</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>EARS Design</strong></p>
+            <p>Handgemaakte Sieraden uit Nederland 🎨</p>
+            <p>Vragen? Neem contact met ons op via info@earsdesign.com</p>
+            <p style="margin-top: 15px; color: #999;">
+                Dit is een geautomatiseerde email. Antwoord niet op deze email.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Archive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <body class="bg-light">
+        <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="/">STL Organizer</a>
+                <ul class="navbar-nav ms-auto d-flex flex-row flex-wrap">
+                    <li class="nav-item px-2"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('stl_viewer') }}">3D Models</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('upload') }}">Upload</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('filament_manager') }}">Filament</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('shop') }}">Shop</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('calc_price') }}">Calculate Price</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('diaryIndex') }}">dagboek</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" href="{{ url_for('archive') }}">Archive</a></li>
+                </ul>
+            </div>
+        </nav>
+    <h1>Past Entries</h1>
+    <div class="row">
+        {% for d in dates %}
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{ d.conv_date.strftime('%d-%m-%y') }}</h5>
+                    <a href="{{ url_for('entry', conv_id=d.conv_id) }}" class="btn btn-primary">View & Add Extra Info</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <p>No past entries yet.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('diaryIndex') }}" class="btn btn-link mt-4">← Back to Today</a>
+</body>
+</html>
